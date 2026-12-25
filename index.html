@@ -106,7 +106,6 @@
         .doc-thumb svg { width: 100%; height: 100%; display: block; }
         .step-num { width: 28px; height: 28px; border-radius: 5px; flex-shrink: 0; background: var(--primary); color: var(--white); font-weight: 900; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; }
 
-        /* Новые блоки доверия */
         .scale-card { background: var(--white); border: 1px solid var(--border-light); border-top: 3px solid var(--primary); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
         .scale-val { font-size: 1.85rem; font-weight: 900; color: var(--primary); line-height: 1.1; }
         .scale-label { margin-top: 6px; font-size: 0.84rem; color: var(--text-muted); }
@@ -294,7 +293,6 @@
                 </div>
             </section>
 
-            <!-- 1. БЛОК ЦИФР И МАСШТАБА + 2. ОТСРОЧКА И 44-ФЗ / 223-ФЗ -->
             <section id="about-scale" class="bg-gray">
                 <div class="container">
                     <div class="section-head">
@@ -387,7 +385,6 @@
             </div>
         </section>
 
-        <!-- 3. ПРОВЕРКА КАЧЕСТВА -->
         <section id="quality-control" class="bg-gray">
             <div class="container">
                 <div class="section-head">
@@ -440,7 +437,6 @@
             </div>
         </section>
 
-        <!-- 4. ДОКУМЕНТЫ И СЕРТИФИКАТЫ -->
         <section id="certificates" class="bg-white">
             <div class="container">
                 <div class="section-head">
@@ -529,7 +525,6 @@
                 <div class="form-wrapper">
                     <h2 style="color:var(--primary);text-align:center;margin-bottom:6px;">Оставить заявку</h2>
                     <form id="leadForm" enctype="multipart/form-data">
-                        <!-- Поле-ловушка (honeypot) от спам-ботов -->
                         <input type="text" name="website" id="hpWebsite" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;">
                         <div class="form-row">
                             <div class="form-group"><label for="company">Организация *</label><input type="text" id="company" required placeholder="ООО «...»"></div>
@@ -624,8 +619,6 @@
 
     <script src="./catalog.js"></script>
     <script>
-        // === ЕДИНЫЙ КОНФИГ ДЛЯ БЫСТРОГО ПЕРЕИМЕНОВАНИЯ САЙТА ===
-        // Чтобы переименовать сайт под другую компанию, поменяйте значения только здесь:
         const BRAND_CONFIG = {
             shortName: "ТМК Урал",
             legalName: "ООО «ТМК Урал»",
@@ -649,7 +642,6 @@
             if (hrefType === "mailto") el.setAttribute("href", `mailto:${BRAND_CONFIG.email}`);
         });
 
-        // Кнопки запроса документов -> подставляют текст в форму заявки
         document.querySelectorAll(".doc-req-btn").forEach(btn => btn.addEventListener("click", () => {
             const msg = document.getElementById("message");
             const txt = btn.getAttribute("data-doc") || "";
@@ -659,11 +651,9 @@
             document.getElementById("order-form").scrollIntoView({ behavior: "smooth" });
         }));
 
-        // Вставьте сюда адрес вашего Cloudflare Worker после деплоя
         const LEAD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxLQZCwYW-3t5BnOMu0sgJyuB31s5IDafCDFSmBO-zdD_eMe2clLSHNJjHvIYxcaAZ-/exec";
 
         const CATEGORIES = ["Все", "Трубы", "Листовой прокат", "Сортовой прокат", "Оцинкованный", "Нержавеющая сталь", "Цветные металлы", "Детали трубопровода", "Метизы и крепёж", "Качественные стали"];
-        // Внутренние ограничения автопарка (в интерфейсе не показываются)
         const FLEET = [
             { name: "Газель", maxWt: 1500, maxLen: 4200, maxW: 2000, maxH: 1800 },
             { name: "5 т", maxWt: 5000, maxLen: 6200, maxW: 2400, maxH: 2300 },
@@ -880,7 +870,7 @@
                 isSubmitting = false;
                 submitBtn.disabled = false;
             }
-                           });
+        });
 
         document.querySelectorAll("#lenUnitSwitch button").forEach(b => b.onclick = () => {
             lenUnit = b.dataset.unit;
@@ -900,8 +890,6 @@
             activeCat = "Все"; renderCatButtons(); renderCatalog();
         };
 
-        
-        // Переключение на вкладку «Главная» при клике на якорные ссылки внутри неё (#about-scale, #guide)
         document.querySelectorAll('a[href="#about-scale"], a[href="#guide"]').forEach(link => {
             link.addEventListener("click", e => {
                 const targetId = link.getAttribute("href").slice(1);
