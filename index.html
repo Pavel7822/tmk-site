@@ -880,22 +880,7 @@
                 isSubmitting = false;
                 submitBtn.disabled = false;
             }
-        });if (!res.ok) throw new Error("Bad status");
-                status.textContent = "Заявка отправлена. Дублируем в журнал, Telegram и почту.";
-                e.target.reset();
-                cart = [];
-                document.getElementById("cartDelivery").value = "auto";
-                document.getElementById("deliveryType").value = "Автоподбор";
-                cartServicesBox.querySelectorAll("input").forEach(el => el.checked = false);
-                formServicesBox.querySelectorAll("input").forEach(el => el.checked = false);
-                renderCart();
-            } catch (_) {
-                status.textContent = "Ошибка отправки. Повторите попытку или позвоните по телефону.";
-            } finally {
-                isSubmitting = false;
-                submitBtn.disabled = false;
-            }
-        });
+                           });
 
         document.querySelectorAll("#lenUnitSwitch button").forEach(b => b.onclick = () => {
             lenUnit = b.dataset.unit;
