@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>ТМК Урал — Металлопрокат, услуги и металлоконструкции по России</title>
+    <style>
+        :root {
+            --primary: #1B3675;
+            --primary-dark: #10214A;
+            --bg-gray: #F1F5F9;
+            --white: #FFFFFF;
+            --accent: #D97706;
+            --accent-hover: #B45309;
+            --text-dark: #0F172A;
+            --text-muted: #334155;
+            --border-light: #CBD5E1;
+            --radius: 7px;
+            --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+        }
+        html { scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            color: var(--text-dark);
+            background: var(--white);
+            line-height: 1.5;
+            font-variant-numeric: tabular-nums;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+        .tab-radio { position: fixed; opacity: 0; pointer-events: none; }
+        .tab-panel { display: none; }
+        #tab-home:checked ~ main .panel-home,
+        #tab-catalog:checked ~ main .panel-catalog { display: block; }
+        #tab-home:checked ~ header label[for="tab-home"],
+        #tab-catalog:checked ~ header label[for="tab-catalog"] {
+            color: var(--primary);
+            border-bottom-color: var(--accent);
+        }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            background: var(--accent); color: var(--white); font-weight: 800; text-decoration: none;
+            padding: 11px 22px; border-radius: var(--radius); border: 0; cursor: pointer; font-size: 0.92rem;
+            transition: background-color 0.18s;
+        }
+        .btn:hover { background: var(--accent-hover); }
+        .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+        .btn-sm {
+            padding: 5px 11px; font-size: 0.78rem; font-weight: 700; border-radius: 5px;
+            border: 1.5px solid var(--primary); background: var(--white); color: var(--primary);
+            cursor: pointer; white-space: nowrap; transition: all 0.15s;
+            text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+        }
+        .btn-sm:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
+        .btn-sm.added { background: #16A34A; border-color: #16A34A; color: #fff; }
+        .btn-ghost {
+            display: inline-flex; align-items: center; padding: 10px 18px; border-radius: var(--radius);
+            border: 1.5px solid rgba(255,255,255,0.35); color: var(--white); font-weight: 700;
+            font-size: 0.9rem; background: transparent; text-decoration: none;
+        }
+        .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+        .topbar { background: var(--primary-dark); color: #E2E8F0; font-size: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; flex-wrap: wrap; }
+        .region-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+        .region-pill { color: var(--white); text-decoration: none; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16); padding: 3px 10px; border-radius: 4px; font-size: 0.76rem; font-weight: 700; }
+        .region-pill:hover { border-color: var(--accent); color: #FCD34D; }
+        .topbar-right { display: flex; gap: 14px; align-items: center; }
+        .topbar-right a { color: #E2E8F0; text-decoration: none; font-weight: 600; }
+        header { background: var(--white); box-shadow: 0 2px 10px rgba(15, 23, 42, 0.07); position: sticky; top: 0; z-index: 100; }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 56px; }
+        .logo { font-size: 1.35rem; font-weight: 900; color: var(--primary); text-decoration: none; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+        .logo span { background: var(--accent); color: var(--white); font-size: 0.62rem; padding: 2px 5px; border-radius: 3px; }
+        .tabs-nav { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow-x: auto; }
+        .tab-label { cursor: pointer; padding: 16px 11px; font-weight: 800; font-size: 0.88rem; color: var(--text-muted); border-bottom: 3px solid transparent; white-space: nowrap; }
+        .tab-label:hover { color: var(--primary); }
+        .header-link { text-decoration: none; color: var(--text-dark); font-weight: 700; font-size: 0.86rem; padding: 16px 8px; white-space: nowrap; }
+        .header-link:hover { color: var(--primary); }
+        .header-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .header-phone { font-weight: 800; color: var(--primary); text-decoration: none; white-space: nowrap; font-size: 0.9rem; }
+        .cart-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-gray); border: 1px solid var(--border-light); color: var(--primary); padding: 7px 11px; border-radius: 6px; font-weight: 800; font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
+        .cart-badge { background: var(--accent); color: var(--white); font-size: 0.7rem; padding: 1px 6px; border-radius: 999px; }
+        .cart-badge.pulse { animation: pulseBadge 0.4s ease; }
+        @keyframes pulseBadge { 0% { transform: scale(1); } 50% { transform: scale(1.45); } 100% { transform: scale(1); } }
+        section { padding: 52px 0; }
+        .bg-gray { background: var(--bg-gray); }
+        .bg-white { background: var(--white); }
+        .section-head { text-align: center; margin-bottom: 24px; }
+        .section-kicker { display: block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-hover); margin-bottom: 5px; }
+        h2.section-title { font-size: clamp(1.45rem, 2.5vw, 1.95rem); color: var(--primary); font-weight: 900; }
+        .section-subtitle { max-width: 720px; margin: 6px auto 0; color: var(--text-muted); font-size: 0.92rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+        .card { background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+        .card-gray { background: var(--bg-gray); box-shadow: none; }
+        .card-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .card h3 { font-size: 0.98rem; font-weight: 800; color: var(--primary); }
+        .card p { font-size: 0.86rem; color: var(--text-muted); }
+        .card-svg { width: 100%; height: 96px; border-radius: 5px; overflow: hidden; margin-bottom: 10px; border: 1px solid var(--border-light); background: #0F172A; }
+        .card-svg svg { width: 100%; height: 100%; display: block; }
+        .hero-media { margin-top: 16px; border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(255,255,255,0.18); background: rgba(15,23,42,0.55); }
+        .hero-media svg { width: 100%; height: 112px; display: block; }
+        .doc-thumb { width: 100%; height: 74px; border-radius: 5px; overflow: hidden; margin-bottom: 10px; border: 1px solid #E2E8F0; background: #F8FAFC; }
+        .doc-thumb svg { width: 100%; height: 100%; display: block; }
+        .step-num { width: 28px; height: 28px; border-radius: 5px; flex-shrink: 0; background: var(--primary); color: var(--white); font-weight: 900; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; }
+
+        /* Новые блоки доверия */
+        .scale-card { background: var(--white); border: 1px solid var(--border-light); border-top: 3px solid var(--primary); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+        .scale-val { font-size: 1.85rem; font-weight: 900; color: var(--primary); line-height: 1.1; }
+        .scale-label { margin-top: 6px; font-size: 0.84rem; color: var(--text-muted); }
+        .benefit-dark { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: var(--white); border-radius: var(--radius); padding: 24px; border: 1px solid rgba(255,255,255,0.1); }
+        .benefit-badge { display: inline-block; background: rgba(217,119,6,0.22); color: #FCD34D; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 9px; border-radius: 4px; margin-bottom: 10px; }
+        .benefit-dark h3 { font-size: 1.2rem; font-weight: 900; margin-bottom: 8px; }
+        .benefit-dark p { font-size: 0.88rem; color: #CBD5E1; line-height: 1.5; }
+        .quality-card { background: var(--white); border: 1px solid var(--border-light); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+        .quality-card h3 { font-size: 0.98rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+        .quality-card p { font-size: 0.85rem; color: var(--text-muted); }
+        .doc-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+        .doc-card h3 { font-size: 0.98rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+        .doc-card p { font-size: 0.84rem; color: var(--text-muted); }
+
+        .hero { background: linear-gradient(125deg, var(--primary) 0%, #0F172A 100%); color: var(--white); padding: 48px 0; }
+        .hero-grid { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 32px; align-items: center; }
+        .hero h1 { font-size: clamp(1.85rem, 3.6vw, 2.75rem); font-weight: 900; line-height: 1.1; margin-bottom: 14px; }
+        .hero p { font-size: 1rem; color: #E2E8F0; margin-bottom: 20px; }
+        .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; align-content: center; }
+        .stat-box { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; justify-content: center; }
+        .stat-num { font-size: 1.35rem; font-weight: 900; color: #F59E0B; }
+        .stat-label { font-size: 0.8rem; color: #E2E8F0; }
+        .mills-strip { background: var(--bg-gray); border-bottom: 1px solid var(--border-light); padding: 12px 0; }
+        .mills-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+        .mills-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+        .mills-list { display: flex; flex-wrap: wrap; gap: 7px; }
+        .mill-logo { display: inline-flex; align-items: center; gap: 6px; background: var(--white); border: 1px solid var(--border-light); border-radius: 4px; padding: 4px 10px; color: var(--primary); font-weight: 800; font-size: 0.78rem; }
+        .catalog-cats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin-bottom: 14px; }
+        .cat-pill { background: var(--white); border: 1.5px solid var(--border-light); color: var(--primary); padding: 7px 10px; border-radius: 5px; font-size: 0.79rem; font-weight: 800; cursor: pointer; }
+        .cat-pill.active { background: var(--primary); border-color: var(--primary); color: var(--white); }
+        .filter-panel { background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+        .filter-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+        .search-input { flex: 1; min-width: 220px; padding: 8px 12px; border: 1.5px solid var(--border-light); border-radius: 6px; font-size: 0.9rem; }
+        .units-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
+        .unit-switch { display: inline-flex; border: 1.5px solid var(--border-light); border-radius: 5px; overflow: hidden; }
+        .unit-switch button { border: 0; background: var(--white); color: var(--text-muted); padding: 4px 10px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
+        .unit-switch button.active { background: var(--primary); color: var(--white); }
+        .filter-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+        .f-group label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+        .f-range { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+        .f-range input { width: 100%; padding: 6px 8px; border: 1px solid var(--border-light); border-radius: 4px; font-size: 0.82rem; }
+        .filter-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 0.82rem; color: var(--text-muted); flex-wrap: wrap; gap: 10px; }
+        .table-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius); box-shadow: var(--shadow); }
+        table.catalog-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 920px; }
+        table.catalog-table th, table.catalog-table td { padding: 9px 12px; border-bottom: 1px solid #E2E8F0; text-align: left; }
+        table.catalog-table th { background: var(--bg-gray); color: var(--primary); font-weight: 800; position: sticky; top: 0; }
+        .gost-tag { font-size: 0.74rem; color: var(--text-muted); display: block; }
+        .qty-input { width: 56px; padding: 4px 6px; border: 1px solid var(--border-light); border-radius: 4px; text-align: center; }
+        .stock-status { display: inline-flex; font-size: 0.75rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+        .stock-in { background: #DCFCE7; color: #166534; }
+        .stock-order { background: #FEF3C7; color: #92400E; }
+        .stock-long { background: #E2E8F0; color: #475569; }
+        .structures { background: linear-gradient(135deg, var(--primary) 0%, #0F172A 100%); color: var(--white); }
+        .structures .section-title { color: var(--white); }
+        .structures-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: stretch; }
+        .structures-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .structures-list li { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius); padding: 14px; display: flex; gap: 9px; font-size: 0.9rem; }
+        .structures-list li::before { content: "✓"; color: #F59E0B; font-weight: 900; }
+        .structures-fill { margin-top: 14px; padding: 16px; background: rgba(255,255,255,0.05); border: 1px dashed rgba(255,255,255,0.25); border-radius: 6px; font-size: 0.88rem; color: #CBD5E1; }
+        .structures-cta { padding: 24px; border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.2); background: rgba(15,23,42,0.75); display: flex; flex-direction: column; justify-content: center; text-align: center; gap: 12px; }
+        .cart-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 200; }
+        .cart-overlay.open { display: block; }
+        .cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 430px; max-width: 96vw; background: var(--white); z-index: 210; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.25s; box-shadow: -6px 0 24px rgba(15,23,42,0.18); }
+        .cart-drawer.open { transform: translateX(0); }
+        .cart-head { padding: 14px 18px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; }
+        .cart-close { border: 0; background: transparent; font-size: 1.4rem; cursor: pointer; }
+        .cart-body { flex: 1; overflow-y: auto; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
+        .cart-item { border: 1px solid #E2E8F0; border-radius: 6px; padding: 9px 11px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .cart-services { border-top: 1px solid #E2E8F0; padding: 10px 18px; background: #FAFBFD; }
+        .cart-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+        .check-row { display: flex; align-items: center; gap: 7px; font-size: 0.82rem; cursor: pointer; }
+        .check-row input { accent-color: var(--primary); }
+        .cart-foot { padding: 13px 18px; border-top: 1px solid #E2E8F0; background: var(--bg-gray); }
+        .cart-dest { margin-bottom: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .cart-dest input, .cart-dest select { width: 100%; padding: 7px 9px; border: 1px solid var(--border-light); border-radius: 5px; font-size: 0.82rem; background: var(--white); }
+        .fleet-warning { display: none; margin-bottom: 8px; padding: 8px 10px; border-radius: 5px; font-size: 0.77rem; font-weight: 600; background: rgba(217,119,6,0.12); border: 1px solid rgba(180,83,9,0.35); color: var(--accent-hover); }
+        .fleet-warning.show { display: block; }
+        .form-wrapper { max-width: 760px; margin: 0 auto; background: var(--white); padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow); border-top: 4px solid var(--accent); }
+        .form-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .form-group { margin-bottom: 13px; }
+        .form-group label { display: block; font-weight: 700; font-size: 0.84rem; margin-bottom: 4px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border-light); border-radius: 6px; font-size: 0.92rem; font-family: inherit; }
+        .form-group textarea { min-height: 135px; }
+        .form-services-list { display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; background: var(--bg-gray); border-radius: 6px; border: 1px solid var(--border-light); }
+        .form-status { margin-top: 10px; font-size: 0.86rem; font-weight: 700; color: var(--primary); min-height: 20px; }
+        footer { background: #0F172A; color: #CBD5E1; padding: 34px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-bottom: 14px; border-bottom: 1px solid #1E293B; }
+        .footer-col a { color: #CBD5E1; text-decoration: none; display: block; margin-bottom: 5px; font-size: 0.84rem; }
+        .footer-bottom { text-align: center; font-size: 0.78rem; color: #64748B; margin-top: 14px; }
+        @media (max-width: 1024px) {
+            .hero-grid, .structures-grid, .grid-4, .grid-3, .footer-grid, .filter-grid { grid-template-columns: repeat(2, 1fr); }
+            .catalog-cats { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .header-phone { display: none; }
+            .hero-grid, .structures-grid, .structures-list, .grid-4, .grid-3, .grid-2, .footer-grid, .form-row, .cart-dest, .cart-checks, .filter-grid { grid-template-columns: 1fr; }
+            .catalog-cats { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <input class="tab-radio" type="radio" name="site-tab" id="tab-home" checked>
+    <input class="tab-radio" type="radio" name="site-tab" id="tab-catalog">
+
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <div class="region-pills">
+                <a href="#warehouses" class="region-pill">Екатеринбург</a>
+                <a href="#warehouses" class="region-pill">Москва</a>
+                <a href="#warehouses" class="region-pill">Краснодар</a>
+                <a href="#warehouses" class="region-pill">Ростов-на-Дону</a>
+                <a href="#warehouses" class="region-pill">Регионы РФ</a>
+            </div>
+            <div class="topbar-right">
+                <span>Пн–Сб: 08:00–20:00</span>
+                <a href="mailto:info@tmk-ural.ru" data-brand="email" data-brand-href="mailto">info@tmk-ural.ru</a>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo"><span data-brand="shortName">ТМК Урал</span> <span>РФ</span></a>
+            <nav class="tabs-nav">
+                <label class="tab-label" for="tab-home">Главная</label>
+                <label class="tab-label" for="tab-catalog">Каталог</label>
+                <a class="header-link" href="#about-scale">О компании</a>
+                <a class="header-link" href="#services">Услуги</a>
+                <a class="header-link" href="#structures">Металлоконструкции</a>
+                <a class="header-link" href="#certificates">Документы</a>
+                <a class="header-link" href="#order-form">Заявка</a>
+            </nav>
+            <div class="header-right">
+                <a href="tel:+79126664543" class="header-phone" data-brand="phone" data-brand-href="tel">+7 (912) 666-45-43</a>
+                <button type="button" class="cart-btn" id="openCartBtn">Корзина <span class="cart-badge" id="cartCount">0</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="panel-home tab-panel">
+            <section class="hero">
+                <div class="container hero-grid">
+                    <div>
+                        <h1>Металлопрокат, услуги и металлоконструкции по России</h1>
+                        <p>Поставки по ГОСТ и ТУ, металлообработка, монтаж и инженерные задачи под ключ. Соберите спецификацию в каталоге — система сама прикинет вес и транспорт.</p>
+                        <div class="hero-actions">
+                            <label for="tab-catalog" class="btn">Открыть каталог</label>
+                            <a href="#guide" class="btn-ghost">Как пользоваться</a>
+                        </div>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-box"><div class="stat-num" data-brand="years">6 лет</div><div class="stat-label">Поставки по УрФО и РФ</div></div>
+                        <div class="stat-box"><div class="stat-num">до 2 ч</div><div class="stat-label">Расчёт КП и аналогов</div></div>
+                        <div class="stat-box"><div class="stat-num">до <span data-brand="deferralDays">30 дней</span></div><div class="stat-label">Отсрочка по договору</div></div>
+                        <div class="stat-box"><div class="stat-num" data-brand="trucks">14 машин</div><div class="stat-label">Свой парк + партнёры</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="mills-strip">
+                <div class="container mills-row">
+                    <span class="mills-title">Поставки с заводов и СМЦ:</span>
+                    <div class="mills-list">
+                        <span class="mill-logo">ТМК</span>
+                        <span class="mill-logo">Северсталь</span>
+                        <span class="mill-logo">НЛМК</span>
+                        <span class="mill-logo">ММК</span>
+                        <span class="mill-logo">ЕВРАЗ</span>
+                        <span class="mill-logo">ЧТПЗ</span>
+                    </div>
+                </div>
+            </div>
+
+            <section id="guide" class="bg-white">
+                <div class="container">
+                    <div class="section-head"><span class="section-kicker">Инструкция</span><h2 class="section-title">Как пользоваться сайтом</h2></div>
+                    <div class="grid-4">
+                        <div class="card card-gray"><div class="card-top"><span class="step-num">1</span><h3>Каталог</h3></div><p>Отфильтруйте металл по ГОСТ, длине и весу. Переключайте мм/м и кг/т и добавьте позиции в корзину.</p></div>
+                        <div class="card card-gray"><div class="card-top"><span class="step-num">2</span><h3>Услуги</h3></div><p>В корзине отметьте резку в размер, гибку, покрытие, монтаж или инженерные работы.</p></div>
+                        <div class="card card-gray"><div class="card-top"><span class="step-num">3</span><h3>Транспорт</h3></div><p>Укажите город. Система сама подберёт транспорт по весу и длине проката; при ручном выборе предупредит о рисках.</p></div>
+                        <div class="card card-gray"><div class="card-top"><span class="step-num">4</span><h3>Заявка</h3></div><p>Перенесите спецификацию в форму — заявка уйдёт в защищённый канал (Telegram, таблица и почта).</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. БЛОК ЦИФР И МАСШТАБА + 2. ОТСРОЧКА И 44-ФЗ / 223-ФЗ -->
+            <section id="about-scale" class="bg-gray">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="section-kicker">Масштаб и условия</span>
+                        <h2 class="section-title"><span data-brand="legalName">ООО «ТМК Урал»</span> в цифрах</h2>
+                        <p class="section-subtitle">Собственные складские мощности, отлаженная логистика и прямые поставки металлопроката с комбинатов.</p>
+                    </div>
+                    <div class="grid-4" style="margin-bottom: 22px;">
+                        <div class="scale-card">
+                            <div class="scale-val" data-brand="years">6 лет</div>
+                            <div class="scale-label">на рынке поставок металлопроката, труб и закладных</div>
+                        </div>
+                        <div class="scale-card">
+                            <div class="scale-val" data-brand="trucks">14 машин</div>
+                            <div class="scale-label">собственный и привлечённый автопарк для объектов любого объёма</div>
+                        </div>
+                        <div class="scale-card">
+                            <div class="scale-val" data-brand="branches">5 складов</div>
+                            <div class="scale-label">Екатеринбург, Челябинск, Тюмень, Краснодар, Ростов-на-Дону</div>
+                        </div>
+                        <div class="scale-card">
+                            <div class="scale-val" data-brand="regions">18 регионов</div>
+                            <div class="scale-label">география регулярных сборных и прямых рейсов</div>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="benefit-dark">
+                            <span class="benefit-badge">Финансовые условия</span>
+                            <h3>Отсрочка до <span data-brand="deferralDays">30 дней</span> и работа с НДС</h3>
+                            <p>Для постоянных подрядчиков и проверенных юрлиц согласуем постоплату после проверки лимита. Для новых клиентов — счёт с фиксацией цены на день оплаты.</p>
+                        </div>
+                        <div class="benefit-dark">
+                            <span class="benefit-badge">Коммерческие и тендерные поставки</span>
+                            <h3>Участие в 223-ФЗ и прямых закупках</h3>
+                            <p>Готовим спецификации под ТЗ, закрываем отгрузки через УПД и ЭДО, помогаем с заменой позиций на аналоги по ГОСТ без срыва графика.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="panel-catalog tab-panel">
+            <section class="bg-gray">
+                <div class="container">
+                    <div class="section-head"><span class="section-kicker">Подбор по размерам и ГОСТ</span><h2 class="section-title">Каталог металлопроката</h2></div>
+                    <div class="catalog-cats" id="catButtons"></div>
+                    <div class="filter-panel">
+                        <div class="filter-top">
+                            <input type="text" id="searchInput" class="search-input" placeholder="Поиск по названию, марке стали или ГОСТ...">
+                            <div class="units-bar">
+                                <span>Размеры:</span>
+                                <div class="unit-switch" id="lenUnitSwitch"><button type="button" data-unit="mm" class="active">мм</button><button type="button" data-unit="m">м</button></div>
+                                <span>Вес:</span>
+                                <div class="unit-switch" id="wtUnitSwitch"><button type="button" data-unit="kg" class="active">кг</button><button type="button" data-unit="t">т</button></div>
+                            </div>
+                        </div>
+                        <div class="filter-grid">
+                            <div class="f-group"><label>Длина (<span class="u-len">мм</span>)</label><div class="f-range"><input type="number" id="lenMin" placeholder="от"><input type="number" id="lenMax" placeholder="до"></div></div>
+                            <div class="f-group"><label>Ширина / Ø (<span class="u-len">мм</span>)</label><div class="f-range"><input type="number" id="wMin" placeholder="от"><input type="number" id="wMax" placeholder="до"></div></div>
+                            <div class="f-group"><label>Высота (<span class="u-len">мм</span>)</label><div class="f-range"><input type="number" id="hMin" placeholder="от"><input type="number" id="hMax" placeholder="до"></div></div>
+                            <div class="f-group"><label>Толщина (<span class="u-len">мм</span>)</label><div class="f-range"><input type="number" id="tMin" placeholder="от" step="0.1"><input type="number" id="tMax" placeholder="до" step="0.1"></div></div>
+                            <div class="f-group"><label>Вес ед. (<span class="u-wt">кг</span>)</label><div class="f-range"><input type="number" id="wtMin" placeholder="от" step="0.1"><input type="number" id="wtMax" placeholder="до" step="0.1"></div></div>
+                        </div>
+                        <div class="filter-footer">
+                            <span id="foundCount">Найдено позиций: 0</span>
+                            <button type="button" class="btn-sm" id="resetFiltersBtn">Сбросить фильтры</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="catalog-table">
+                            <thead>
+                                <tr><th>Позиция / Марка / ГОСТ</th><th>Ширина / Ø</th><th>Высота</th><th>Толщина</th><th>Длина</th><th>Вес ед.</th><th>Остаток</th><th>Цена</th><th>Кол-во</th><th></th></tr>
+                            </thead>
+                            <tbody id="catalogBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section id="services" class="bg-white">
+            <div class="container">
+                <div class="section-head"><span class="section-kicker">Полный цикл</span><h2 class="section-title">Услуги и задачи под ключ</h2></div>
+                <div class="grid-4">
+                    <div class="card card-gray"><div class="card-top"><h3>Резка и обработка</h3></div><p>Резка в размер, гибка, рубка, сверление, закладные.</p></div>
+                    <div class="card card-gray"><div class="card-top"><h3>Покрытия</h3></div><p>Цинкование, грунт, ППУ и антикоррозионная защита.</p></div>
+                    <div class="card card-gray"><div class="card-top"><h3>Монтаж и сборки</h3></div><p>Сборка металлоконструкций и шеф-монтаж на объекте.</p></div>
+                    <div class="card card-gray"><div class="card-top"><h3>Инженерные работы</h3></div><p>Электромонтаж, слаботочные системы и задачи по ТЗ.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ПРОВЕРКА КАЧЕСТВА -->
+        <section id="quality-control" class="bg-gray">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-kicker">Надёжность поставок</span>
+                    <h2 class="section-title">Контроль качества на каждом этапе</h2>
+                    <p class="section-subtitle">Проверяем каждую партию перед отгрузкой со склада на соответствие ГОСТ и ТУ.</p>
+                </div>
+                <div class="grid-3">
+                    <div class="quality-card">
+                        <div class="doc-thumb" aria-hidden="true">
+                            <svg viewBox="0 0 320 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="320" height="74" fill="#EFF6FF"/>
+                                <rect x="18" y="14" width="44" height="46" rx="4" fill="#FFFFFF" stroke="#1B3675" stroke-width="1.5"/>
+                                <path d="M30 37L37 44L50 30" stroke="#1B3675" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <text x="76" y="34" fill="#1B3675" font-family="sans-serif" font-size="13" font-weight="800">ВИК / ГЕОМЕТРИЯ</text>
+                                <text x="76" y="52" fill="#475569" font-family="sans-serif" font-size="11">Замеры, стенка, длина, поверхность</text>
+                            </svg>
+                        </div>
+                        <h3>Входной осмотр и замеры (ВИК)</h3>
+                        <p>Сверяем геометрию, толщину стенки, длину хлыстов и состояние поверхности при приёмке на склад и перед погрузкой.</p>
+                    </div>
+                    <div class="quality-card">
+                        <div class="doc-thumb" aria-hidden="true">
+                            <svg viewBox="0 0 320 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="320" height="74" fill="#FFFBEB"/>
+                                <rect x="18" y="14" width="44" height="46" rx="4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+                                <path d="M28 42L35 30L41 44L47 28L52 40" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <text x="76" y="34" fill="#92400E" font-family="sans-serif" font-size="13" font-weight="800">УЗК / ЛАБОРАТОРИЯ</text>
+                                <text x="76" y="52" fill="#475569" font-family="sans-serif" font-size="11">Контроль швов и толстостенки</text>
+                            </svg>
+                        </div>
+                        <h3>УЗК по запросу на ответственный прокат</h3>
+                        <p>Организуем ультразвуковую проверку сварных швов и толстостенных позиций через аккредитованную лабораторию.</p>
+                    </div>
+                    <div class="quality-card">
+                        <div class="doc-thumb" aria-hidden="true">
+                            <svg viewBox="0 0 320 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="320" height="74" fill="#F1F5F9"/>
+                                <rect x="18" y="14" width="44" height="46" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+                                <circle cx="40" cy="37" r="9" stroke="#0F172A" stroke-width="2"/>
+                                <circle cx="40" cy="37" r="2.5" fill="#0F172A"/>
+                                <text x="76" y="34" fill="#0F172A" font-family="sans-serif" font-size="13" font-weight="800">ХИМСОСТАВ / ГОСТ</text>
+                                <text x="76" y="52" fill="#475569" font-family="sans-serif" font-size="11">Сверка марки стали и плавки</text>
+                            </svg>
+                        </div>
+                        <h3>Сверка химсостава по сертификату</h3>
+                        <p>Сопоставляем марку стали и плавку с заводским документом производителя (и при необходимости — с протоколом испытаний).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ДОКУМЕНТЫ И СЕРТИФИКАТЫ -->
+        <section id="certificates" class="bg-white">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-kicker">Соответствие стандартам</span>
+                    <h2 class="section-title">Документы и сертификаты</h2>
+                    <p class="section-subtitle">Каждая поставка сопровождается полным комплектом документации от заводов-производителей.</p>
+                </div>
+                <div class="grid-3">
+                    <div class="doc-card">
+                        <div>
+                            <div class="doc-thumb" aria-hidden="true">
+                                <svg viewBox="0 0 320 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="320" height="74" fill="#EFF6FF"/>
+                                    <rect x="18" y="14" width="44" height="46" rx="3" fill="#FFFFFF" stroke="#1B3675"/>
+                                    <path d="M26 26H54M26 36H50M26 46H44" stroke="#1B3675" stroke-width="2.5"/>
+                                    <text x="76" y="34" fill="#1B3675" font-family="sans-serif" font-size="13" font-weight="800">ГОСТ / ТУ</text>
+                                    <text x="76" y="52" fill="#475569" font-family="sans-serif" font-size="11">Копии сертификатов заводов</text>
+                                </svg>
+                            </div>
+                            <h3>Сертификаты ГОСТ и ТУ</h3>
+                            <p>Подтверждение соответствия стандартам на весь сортамент чёрного, нержавеющего и цветного проката.</p>
+                        </div>
+                        <button type="button" class="btn-sm doc-req-btn" data-doc="Прошу прислать копии сертификатов ГОСТ и ТУ.">Запросить копию</button>
+                    </div>
+                    <div class="doc-card">
+                        <div>
+                            <div class="doc-thumb" aria-hidden="true">
+                                <svg viewBox="0 0 320 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="320" height="74" fill="#FFFBEB"/>
+                                    <rect x="18" y="14" width="44" height="46" rx="3" fill="#FFFFFF" stroke="#D97706"/>
+                                    <circle cx="40" cy="37" r="9" stroke="#D97706" stroke-width="2.5"/>
+                                    <text x="76" y="34" fill="#92400E" font-family="sans-serif" font-size="13" font-weight="800">ПАСПОРТ ПАРТИИ</text>
+                                    <text x="76" y="52" fill="#475569" font-family="sans-serif" font-size="11">Плавка, мехсвойства, химсостав</text>
+                                </svg>
+                            </div>
+                            <h3>Паспорта качества</h3>
+                            <p>Номер партии, плавка, механические свойства и подтверждённый химический состав металла.</p>
+                        </div>
+                        <button type="button" class="btn-sm doc-req-btn" data-doc="Прошу приложить паспорта качества к коммерческому предложению.">Запросить с КП</button>
+                    </div>
+                    <div class="doc-card">
+                        <div>
+                            <div class="doc-thumb" aria-hidden="true">
+                                <svg viewBox="0 0 320 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="320" height="74" fill="#F1F5F9"/>
+                                    <rect x="18" y="14" width="44" height="46" rx="3" fill="#FFFFFF" stroke="#0F172A"/>
+                                    <path d="M26 28H54M26 38H54M26 48H40" stroke="#0F172A" stroke-width="2.5"/>
+                                    <text x="76" y="34" fill="#0F172A" font-family="sans-serif" font-size="13" font-weight="800">КАРТОЧКА ЮРЛИЦА</text>
+                                    <text x="76" y="52" fill="#475569" font-family="sans-serif" font-size="11">Договор, счёт, ЭДО / УПД</text>
+                                </svg>
+                            </div>
+                            <h3>Реквизиты компании</h3>
+                            <p>Карточка предприятия для быстрого заключения договора, согласования отсрочки и подключения ЭДО.</p>
+                        </div>
+                        <button type="button" class="btn-sm doc-req-btn" data-doc="Прошу направить карточку предприятия и реквизиты для договора.">Получить реквизиты</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="structures" class="structures">
+            <div class="container">
+                <div class="section-head"><span class="section-kicker">Производство</span><h2 class="section-title">Изготовление металлоконструкций</h2></div>
+                <div class="structures-grid">
+                    <div>
+                        <ul class="structures-list">
+                            <li>Изготовление по чертежам (фермы, каркасы, опоры, закладные).</li>
+                            <li>Резка, гибка, сверление.</li>
+                            <li>Доставка на объект.</li>
+                            <li>Работаем по КМД и ТЗ заказчика.</li>
+                        </ul>
+                        <div class="structures-fill">
+                            <strong>Что можно заказать:</strong> сварные фермы, каркасы зданий, опоры освещения, закладные детали, площадки обслуживания.
+                        </div>
+                    </div>
+                    <div class="structures-cta">
+                        <p>Прикрепите чертёж КМД или спецификацию в форме ниже — рассчитаем металл, обработку и доставку.</p>
+                        <a href="#order-form" class="btn">Отправить чертёж</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="order-form" class="bg-gray">
+            <div class="container">
+                <div class="form-wrapper">
+                    <h2 style="color:var(--primary);text-align:center;margin-bottom:6px;">Оставить заявку</h2>
+                    <form id="leadForm" enctype="multipart/form-data">
+                        <!-- Поле-ловушка (honeypot) от спам-ботов -->
+                        <input type="text" name="website" id="hpWebsite" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;">
+                        <div class="form-row">
+                            <div class="form-group"><label for="company">Организация *</label><input type="text" id="company" required placeholder="ООО «...»"></div>
+                            <div class="form-group"><label for="inn">ИНН *</label><input type="text" id="inn" required inputmode="numeric" pattern="\d{10}|\d{12}" placeholder="10 или 12 цифр"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label for="name">Имя *</label><input type="text" id="name" required></div>
+                            <div class="form-group"><label for="phone">Телефон *</label><input type="tel" id="phone" required placeholder="+7 (___) ___-__-__"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label for="city">Город доставки *</label><input type="text" id="city" required></div>
+                            <div class="form-group">
+                                <label for="deliveryType">Транспорт</label>
+                                <select id="deliveryType">
+                                    <option value="Автоподбор">Автоподбор по весу и длине</option>
+                                    <option value="Газель">Газель</option>
+                                    <option value="5 т">5 т</option>
+                                    <option value="10 т">10 т</option>
+                                    <option value="20 т">20 т</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Нужные услуги (синхронизируются с корзиной)</label>
+                            <div class="form-services-list" id="formServicesBox">
+                                <label class="check-row"><input type="checkbox" value="Резка в размер"> Резка в размер</label>
+                                <label class="check-row"><input type="checkbox" value="Гибка / сверление"> Гибка / сверление</label>
+                                <label class="check-row"><input type="checkbox" value="Цинкование / ППУ"> Цинкование / ППУ</label>
+                                <label class="check-row"><input type="checkbox" value="Монтаж / шеф-монтаж"> Монтаж / шеф-монтаж</label>
+                                <label class="check-row"><input type="checkbox" value="Инженерные работы / ТЗ"> Инженерные работы / ТЗ</label>
+                            </div>
+                        </div>
+                        <div class="form-group"><label for="message">Спецификация заказа *</label><textarea id="message" required></textarea></div>
+                        <div class="form-group"><label for="drawing">Чертёж или спецификация (необязательно)</label><input type="file" id="drawing" accept=".pdf,.dwg,.dxf,.xlsx,.xls,.jpg,.png"></div>
+                        <label class="check-row" style="margin-bottom:14px;"><input type="checkbox" id="consent" required> Согласен на обработку персональных данных для расчёта КП</label>
+                        <button type="submit" class="btn" id="submitBtn" style="width:100%;">Отправить заявку</button>
+                        <div class="form-status" id="formStatus"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-head"><h3>Спецификация заказа</h3><button type="button" class="cart-close" id="closeCartBtn">&times;</button></div>
+        <div class="cart-body" id="cartBody"></div>
+        <div class="cart-services">
+            <div style="font-size:0.78rem;font-weight:800;color:var(--primary);margin-bottom:6px;">Что нужно сделать с заказом:</div>
+            <div class="cart-checks" id="cartServicesBox">
+                <label class="check-row"><input type="checkbox" value="Резка в размер" id="svcCut"> Резка в размер</label>
+                <label class="check-row"><input type="checkbox" value="Гибка / сверление"> Гибка / сверление</label>
+                <label class="check-row"><input type="checkbox" value="Цинкование / ППУ"> Цинкование / ППУ</label>
+                <label class="check-row"><input type="checkbox" value="Монтаж / шеф-монтаж"> Монтаж / шеф-монтаж</label>
+                <label class="check-row"><input type="checkbox" value="Инженерные работы / ТЗ"> Инженерные работы / ТЗ</label>
+            </div>
+        </div>
+        <div class="cart-foot">
+            <div class="cart-dest">
+                <input type="text" id="cartCity" placeholder="Город доставки">
+                <select id="cartDelivery">
+                    <option value="auto">Автоподбор</option>
+                    <option value="Газель">Газель</option>
+                    <option value="5 т">5 т</option>
+                    <option value="10 т">10 т</option>
+                    <option value="20 т">20 т</option>
+                </select>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-weight:800;color:var(--primary);margin-bottom:6px;font-size:0.9rem;">
+                <span>Вес / Транспорт:</span><span id="cartTotalWeight">0 кг · —</span>
+            </div>
+            <div class="fleet-warning" id="fleetWarning"></div>
+            <button type="button" class="btn" id="transferCartBtn" style="width:100%;">Перенести в заявку</button>
+        </div>
+    </aside>
+
+    <footer id="warehouses">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h4 data-brand="shortName">ТМК Урал</h4><p style="font-size:0.84rem;">Поставки, обработка и монтаж по РФ.</p></div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <a href="tel:+79126664543" data-brand="phone" data-brand-href="tel">+7 (912) 666-45-43</a>
+                    <a href="mailto:info@tmk-ural.ru" data-brand="email" data-brand-href="mailto">info@tmk-ural.ru</a>
+                </div>
+                <div class="footer-col"><h4>Склады</h4><p style="font-size:0.84rem;">Екатеринбург · Челябинск · Тюмень · Краснодар · Ростов-на-Дону</p></div>
+                <div class="footer-col"><h4>Разделы</h4><label for="tab-home" style="cursor:pointer;display:block;font-size:0.84rem;margin-bottom:5px;">Главная</label><label for="tab-catalog" style="cursor:pointer;display:block;font-size:0.84rem;">Каталог</label></div>
+            </div>
+            <div class="footer-bottom">&copy; <span data-brand="yearNow">2026</span> «<span data-brand="shortName">ТМК Урал</span>». Все права защищены.</div>
+        </div>
+    </footer>
+
+    <script src="./catalog.js"></script>
+    <script>
+        // === ЕДИНЫЙ КОНФИГ ДЛЯ БЫСТРОГО ПЕРЕИМЕНОВАНИЯ САЙТА ===
+        // Чтобы переименовать сайт под другую компанию, поменяйте значения только здесь:
+        const BRAND_CONFIG = {
+            shortName: "ТМК Урал",
+            legalName: "ООО «ТМК Урал»",
+            phone: "+7 (912) 666-45-43",
+            phoneHref: "+79126664543",
+            email: "info@tmk-ural.ru",
+            years: "6 лет",
+            trucks: "14 машин",
+            branches: "5 складов",
+            regions: "18 регионов",
+            deferralDays: "30 дней",
+            yearNow: String(new Date().getFullYear())
+        };
+
+        document.title = `${BRAND_CONFIG.shortName} — Металлопрокат, услуги и металлоконструкции по России`;
+        document.querySelectorAll("[data-brand]").forEach(el => {
+            const key = el.getAttribute("data-brand");
+            if (BRAND_CONFIG[key]) el.textContent = BRAND_CONFIG[key];
+            const hrefType = el.getAttribute("data-brand-href");
+            if (hrefType === "tel") el.setAttribute("href", `tel:${BRAND_CONFIG.phoneHref}`);
+            if (hrefType === "mailto") el.setAttribute("href", `mailto:${BRAND_CONFIG.email}`);
+        });
+
+        // Кнопки запроса документов -> подставляют текст в форму заявки
+        document.querySelectorAll(".doc-req-btn").forEach(btn => btn.addEventListener("click", () => {
+            const msg = document.getElementById("message");
+            const txt = btn.getAttribute("data-doc") || "";
+            if (txt && !msg.value.includes(txt)) {
+                msg.value = msg.value.trim() ? msg.value.trim() + "\n" + txt : txt;
+            }
+            document.getElementById("order-form").scrollIntoView({ behavior: "smooth" });
+        }));
+
+        // Вставьте сюда адрес вашего Cloudflare Worker после деплоя
+        const LEAD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxLQZCwYW-3t5BnOMu0sgJyuB31s5IDafCDFSmBO-zdD_eMe2clLSHNJjHvIYxcaAZ-/exec";
+
+        const CATEGORIES = ["Все", "Трубы", "Листовой прокат", "Сортовой прокат", "Оцинкованный", "Нержавеющая сталь", "Цветные металлы", "Детали трубопровода", "Метизы и крепёж", "Качественные стали"];
+        // Внутренние ограничения автопарка (в интерфейсе не показываются)
+        const FLEET = [
+            { name: "Газель", maxWt: 1500, maxLen: 4200, maxW: 2000, maxH: 1800 },
+            { name: "5 т", maxWt: 5000, maxLen: 6200, maxW: 2400, maxH: 2300 },
+            { name: "10 т", maxWt: 10000, maxLen: 8500, maxW: 2450, maxH: 2500 },
+            { name: "20 т", maxWt: 20000, maxLen: 13600, maxW: 2450, maxH: 2650 }
+        ];
+        const FALLBACK_CATALOG = [
+            { id: 1, cat: "Трубы", name: "Труба профильная 40×40×2", steel: "Ст3сп", gost: "ГОСТ 30245-2003", w: 40, h: 40, t: 2, len: 6000, wt: 14.5, stock: "in", price: null },
+            { id: 2, cat: "Листовой прокат", name: "Лист г/к 4×1500×6000", steel: "Ст3сп", gost: "ГОСТ 19903-2015", w: 1500, h: 0, t: 4, len: 6000, wt: 282.6, stock: "in", price: null }
+        ];
+        const CATALOG = Array.isArray(window.EXTERNAL_CATALOG) && window.EXTERNAL_CATALOG.length ? window.EXTERNAL_CATALOG : FALLBACK_CATALOG;
+        const STOCK_LABEL = { in: ["В наличии", "stock-in"], order: ["Под заказ", "stock-order"], long: ["5–7 дней", "stock-long"] };
+
+        let activeCat = "Все", lenUnit = "mm", wtUnit = "kg", cart = [], isSubmitting = false;
+        const fmtLen = v => !v ? "—" : (lenUnit === "mm" ? v + " мм" : (v / 1000).toFixed(2) + " м");
+        const fmtWt = v => wtUnit === "kg" ? v.toFixed(1) + " кг" : (v / 1000).toFixed(3) + " т";
+
+        function detectVehicle() {
+            if (!cart.length) return "—";
+            const totalWt = cart.reduce((s, x) => s + x.wt * x.qty, 0);
+            const maxLen = Math.max(...cart.map(x => x.len || 0));
+            const maxW = Math.max(...cart.map(x => x.w || 0));
+            const maxH = Math.max(...cart.map(x => x.h || 0));
+            const cutActive = document.getElementById("svcCut").checked;
+            const fit = FLEET.find(v => totalWt <= v.maxWt && (cutActive || maxLen <= v.maxLen) && maxW <= v.maxW && maxH <= v.maxH);
+            return fit ? fit.name : "20 т+ (несколько машин)";
+        }
+
+        function checkFleetFit(selected) {
+            const warnEl = document.getElementById("fleetWarning");
+            if (!cart.length || selected === "auto") { warnEl.classList.remove("show"); return; }
+            const spec = FLEET.find(v => v.name === selected);
+            if (!spec) return;
+            const totalWt = cart.reduce((s, x) => s + x.wt * x.qty, 0);
+            const maxLen = Math.max(...cart.map(x => x.len || 0));
+            const maxW = Math.max(...cart.map(x => x.w || 0));
+            const maxH = Math.max(...cart.map(x => x.h || 0));
+            const cutActive = document.getElementById("svcCut").checked;
+            const reasons = [];
+            if (totalWt > spec.maxWt) reasons.push("весу");
+            if (!cutActive && maxLen > spec.maxLen) reasons.push("длине проката");
+            if (maxW > spec.maxW) reasons.push("ширине");
+            if (maxH > spec.maxH) reasons.push("высоте / габариту");
+            if (reasons.length) {
+                warnEl.innerHTML = `Для «${selected}» возможны ограничения по ${reasons.join(", ")}. Рекомендуем: <strong>${detectVehicle()}</strong>. <button type="button" id="applyAutoFleet" style="border:0;background:none;text-decoration:underline;font-weight:800;cursor:pointer;color:var(--primary);">Вернуть автоподбор</button>`;
+                warnEl.classList.add("show");
+                document.getElementById("applyAutoFleet").onclick = () => {
+                    document.getElementById("cartDelivery").value = "auto";
+                    checkFleetFit("auto");
+                };
+            } else {
+                warnEl.classList.remove("show");
+            }
+        }
+
+        function renderCatButtons() {
+            const box = document.getElementById("catButtons");
+            box.innerHTML = CATEGORIES.map(c => `<button type="button" class="cat-pill ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+            box.querySelectorAll("button").forEach(b => b.onclick = () => { activeCat = b.dataset.cat; renderCatButtons(); renderCatalog(); });
+        }
+
+        const numVal = (id, m) => document.getElementById(id).value === "" ? null : parseFloat(document.getElementById(id).value) * m;
+
+        function renderCatalog() {
+            const q = document.getElementById("searchInput").value.trim().toLowerCase();
+            const lm = lenUnit === "m" ? 1000 : 1, wm = wtUnit === "t" ? 1000 : 1;
+            const [lenMin, lenMax] = [numVal("lenMin", lm), numVal("lenMax", lm)];
+            const [wMin, wMax] = [numVal("wMin", lm), numVal("wMax", lm)];
+            const [hMin, hMax] = [numVal("hMin", lm), numVal("hMax", lm)];
+            const [tMin, tMax] = [numVal("tMin", lm), numVal("tMax", lm)];
+            const [wtMin, wtMax] = [numVal("wtMin", wm), numVal("wtMax", wm)];
+            const rows = CATALOG.filter(item =>
+                (activeCat === "Все" || item.cat === activeCat) &&
+                (!q || (item.name + " " + item.steel + " " + item.gost + " " + item.cat).toLowerCase().includes(q)) &&
+                (lenMin === null || item.len >= lenMin) && (lenMax === null || item.len <= lenMax) &&
+                (wMin === null || item.w >= wMin) && (wMax === null || item.w <= wMax) &&
+                (hMin === null || item.h >= hMin) && (hMax === null || item.h <= hMax) &&
+                (tMin === null || item.t >= tMin) && (tMax === null || item.t <= tMax) &&
+                (wtMin === null || item.wt >= wtMin) && (wtMax === null || item.wt <= wtMax)
+            );
+            document.getElementById("foundCount").textContent = "Найдено позиций: " + rows.length;
+            document.getElementById("catalogBody").innerHTML = rows.map(item => {
+                const [stText, stCls] = STOCK_LABEL[item.stock] || STOCK_LABEL.order;
+                return `<tr>
+                    <td><strong>${item.name}</strong><span class="gost-tag">${item.steel} · ${item.gost}</span></td>
+                    <td>${fmtLen(item.w)}</td><td>${fmtLen(item.h)}</td><td>${fmtLen(item.t)}</td><td>${fmtLen(item.len)}</td>
+                    <td><strong>${fmtWt(item.wt)}</strong></td>
+                    <td><span class="stock-status ${stCls}">${stText}</span></td>
+                    <td>${item.price ? item.price + " ₽" : "по запросу"}</td>
+                    <td><input type="number" class="qty-input" id="qty-${item.id}" value="1" min="1"></td>
+                    <td><button type="button" class="btn-sm add-btn" data-id="${item.id}">+ В корзину</button></td>
+                </tr>`;
+            }).join("") || `<tr><td colspan="10" style="text-align:center;padding:24px;color:#64748B;">Ничего не найдено</td></tr>`;
+            document.querySelectorAll(".add-btn").forEach(btn => btn.onclick = () => {
+                const id = +btn.dataset.id;
+                const item = CATALOG.find(x => x.id === id);
+                const qty = Math.max(1, parseInt(document.getElementById("qty-" + id).value || "1", 10));
+                const ex = cart.find(x => x.id === id);
+                if (ex) ex.qty += qty; else cart.push({ ...item, qty });
+                btn.textContent = "✓ Добавлено"; btn.classList.add("added");
+                const badge = document.getElementById("cartCount");
+                badge.classList.remove("pulse"); void badge.offsetWidth; badge.classList.add("pulse");
+                setTimeout(() => { btn.textContent = "+ В корзину"; btn.classList.remove("added"); }, 800);
+                renderCart(); openCart();
+            });
+        }
+
+        function renderCart() {
+            const totalQty = cart.reduce((s, x) => s + x.qty, 0);
+            const totalWt = cart.reduce((s, x) => s + x.wt * x.qty, 0);
+            document.getElementById("cartCount").textContent = totalQty;
+            document.getElementById("cartTotalWeight").textContent = `${fmtWt(totalWt)} · ${detectVehicle()}`;
+            document.getElementById("cartBody").innerHTML = cart.map(x => `
+                <div class="cart-item">
+                    <div><strong>${x.name}</strong><div style="font-size:0.76rem;color:var(--text-muted);">${x.qty} шт. · ${fmtWt(x.wt * x.qty)}</div></div>
+                    <button type="button" class="btn-sm" onclick="removeItem(${x.id})">✕</button>
+                </div>`).join("") || `<p style="color:#64748B;text-align:center;margin-top:20px;">Корзина пуста</p>`;
+            checkFleetFit(document.getElementById("cartDelivery").value);
+        }
+        window.removeItem = id => { cart = cart.filter(x => x.id !== id); renderCart(); };
+
+        const cartDrawer = document.getElementById("cartDrawer"), cartOverlay = document.getElementById("cartOverlay");
+        const openCart = () => { cartDrawer.classList.add("open"); cartOverlay.classList.add("open"); };
+        const closeCart = () => { cartDrawer.classList.remove("open"); cartOverlay.classList.remove("open"); };
+        document.getElementById("openCartBtn").onclick = openCart;
+        document.getElementById("closeCartBtn").onclick = closeCart;
+        cartOverlay.onclick = closeCart;
+
+        const cartServicesBox = document.getElementById("cartServicesBox"), formServicesBox = document.getElementById("formServicesBox");
+        function syncBoxes(src, dst) {
+            const a = [...src.querySelectorAll("input")], b = [...dst.querySelectorAll("input")];
+            a.forEach((el, i) => { if (b[i]) b[i].checked = el.checked; });
+        }
+        cartServicesBox.addEventListener("change", () => { syncBoxes(cartServicesBox, formServicesBox); checkFleetFit(document.getElementById("cartDelivery").value); });
+        formServicesBox.addEventListener("change", () => { syncBoxes(formServicesBox, cartServicesBox); checkFleetFit(document.getElementById("cartDelivery").value); });
+        document.getElementById("cartDelivery").addEventListener("change", e => checkFleetFit(e.target.value));
+
+        document.getElementById("transferCartBtn").onclick = () => {
+            if (!cart.length) return;
+            const cityVal = document.getElementById("cartCity").value.trim();
+            const delivVal = document.getElementById("cartDelivery").value;
+            const vehicle = delivVal === "auto" ? detectVehicle() : delivVal;
+            if (cityVal) document.getElementById("city").value = cityVal;
+            document.getElementById("deliveryType").value = delivVal === "auto" ? "Автоподбор" : delivVal;
+            const svcs = [...cartServicesBox.querySelectorAll("input:checked")].map(x => x.value);
+            const totalWt = cart.reduce((s, x) => s + x.wt * x.qty, 0);
+            const block = cart.map((x, i) => `${i + 1}. ${x.name} (${x.steel}, ${x.gost}) — ${x.qty} шт. (~${fmtWt(x.wt * x.qty)})`).join("\n")
+                + `\nВес: ${fmtWt(totalWt)} | Транспорт: ${vehicle}`
+                + (cityVal ? `\nДоставка: ${cityVal}` : "")
+                + (svcs.length ? `\nУслуги: ${svcs.join(", ")}` : "");
+            const msg = document.getElementById("message");
+            msg.value = msg.value.trim() ? msg.value.trim() + "\n\n---\n" + block : block;
+            closeCart();
+            document.getElementById("order-form").scrollIntoView({ behavior: "smooth" });
+        };
+
+        document.getElementById("leadForm").addEventListener("submit", async e => {
+            e.preventDefault();
+            if (isSubmitting) return;
+            const status = document.getElementById("formStatus");
+            const submitBtn = document.getElementById("submitBtn");
+
+            if (document.getElementById("hpWebsite").value.trim()) {
+                status.textContent = "Заявка принята.";
+                e.target.reset();
+                return;
+            }
+
+            const payload = {
+                company: document.getElementById("company").value.trim(),
+                inn: document.getElementById("inn").value.trim(),
+                name: document.getElementById("name").value.trim(),
+                phone: document.getElementById("phone").value.trim(),
+                city: document.getElementById("city").value.trim(),
+                deliveryType: document.getElementById("deliveryType").value,
+                services: [...formServicesBox.querySelectorAll("input:checked")].map(x => x.value),
+                message: document.getElementById("message").value.trim()
+            };
+
+            if (!LEAD_WEBHOOK_URL) {
+                status.textContent = "Подключите LEAD_WEBHOOK_URL в коде: отправка без защищённого сервера отключена.";
+                return;
+            }
+
+            isSubmitting = true;
+            submitBtn.disabled = true;
+            status.textContent = "Отправка...";
+
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 12000);
+
+            try {
+                const res = await fetch(LEAD_WEBHOOK_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload),
+                    signal: ctrl.signal
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.ok) throw new Error("Bad response");
+
+                status.textContent = "Заявка отправлена. Дублируем в журнал, Telegram и почту.";
+                e.target.reset();
+                cart = [];
+                document.getElementById("cartDelivery").value = "auto";
+                document.getElementById("deliveryType").value = "Автоподбор";
+                cartServicesBox.querySelectorAll("input").forEach(el => el.checked = false);
+                formServicesBox.querySelectorAll("input").forEach(el => el.checked = false);
+                renderCart();
+            } catch (_) {
+                status.textContent = "Ошибка отправки. Повторите попытку или позвоните по телефону.";
+            } finally {
+                clearTimeout(timer);
+                isSubmitting = false;
+                submitBtn.disabled = false;
+            }
+        });if (!res.ok) throw new Error("Bad status");
+                status.textContent = "Заявка отправлена. Дублируем в журнал, Telegram и почту.";
+                e.target.reset();
+                cart = [];
+                document.getElementById("cartDelivery").value = "auto";
+                document.getElementById("deliveryType").value = "Автоподбор";
+                cartServicesBox.querySelectorAll("input").forEach(el => el.checked = false);
+                formServicesBox.querySelectorAll("input").forEach(el => el.checked = false);
+                renderCart();
+            } catch (_) {
+                status.textContent = "Ошибка отправки. Повторите попытку или позвоните по телефону.";
+            } finally {
+                isSubmitting = false;
+                submitBtn.disabled = false;
+            }
+        });
+
+        document.querySelectorAll("#lenUnitSwitch button").forEach(b => b.onclick = () => {
+            lenUnit = b.dataset.unit;
+            document.querySelectorAll("#lenUnitSwitch button").forEach(x => x.classList.toggle("active", x === b));
+            document.querySelectorAll(".u-len").forEach(el => el.textContent = lenUnit === "mm" ? "мм" : "м");
+            renderCatalog();
+        });
+        document.querySelectorAll("#wtUnitSwitch button").forEach(b => b.onclick = () => {
+            wtUnit = b.dataset.unit;
+            document.querySelectorAll("#wtUnitSwitch button").forEach(x => x.classList.toggle("active", x === b));
+            document.querySelectorAll(".u-wt").forEach(el => el.textContent = wtUnit === "kg" ? "кг" : "т");
+            renderCatalog(); renderCart();
+        });
+        ["searchInput", "lenMin", "lenMax", "wMin", "wMax", "hMin", "hMax", "tMin", "tMax", "wtMin", "wtMax"].forEach(id => document.getElementById(id).addEventListener("input", renderCatalog));
+        document.getElementById("resetFiltersBtn").onclick = () => {
+            ["searchInput", "lenMin", "lenMax", "wMin", "wMax", "hMin", "hMax", "tMin", "tMax", "wtMin", "wtMax"].forEach(id => document.getElementById(id).value = "");
+            activeCat = "Все"; renderCatButtons(); renderCatalog();
+        };
+
+        
+        // Переключение на вкладку «Главная» при клике на якорные ссылки внутри неё (#about-scale, #guide)
+        document.querySelectorAll('a[href="#about-scale"], a[href="#guide"]').forEach(link => {
+            link.addEventListener("click", e => {
+                const targetId = link.getAttribute("href").slice(1);
+                const homeRadio = document.getElementById("tab-home");
+                if (homeRadio && !homeRadio.checked) {
+                    e.preventDefault();
+                    homeRadio.checked = true;
+                    setTimeout(() => {
+                        const el = document.getElementById(targetId);
+                        if (el) el.scrollIntoView({ behavior: "smooth" });
+                    }, 30);
+                }
+            });
+        });
+
+        renderCatButtons(); renderCatalog(); renderCart();
+    </script>
+</body>
+</html>
