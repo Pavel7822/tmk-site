@@ -98,14 +98,9 @@
         .card-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
         .card h3 { font-size: 0.98rem; font-weight: 800; color: var(--primary); }
         .card p { font-size: 0.86rem; color: var(--text-muted); }
-        .card-svg { width: 100%; height: 96px; border-radius: 5px; overflow: hidden; margin-bottom: 10px; border: 1px solid var(--border-light); background: #0F172A; }
-        .card-svg svg { width: 100%; height: 100%; display: block; }
-        .hero-media { margin-top: 16px; border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(255,255,255,0.18); background: rgba(15,23,42,0.55); }
-        .hero-media svg { width: 100%; height: 112px; display: block; }
         .doc-thumb { width: 100%; height: 74px; border-radius: 5px; overflow: hidden; margin-bottom: 10px; border: 1px solid #E2E8F0; background: #F8FAFC; }
         .doc-thumb svg { width: 100%; height: 100%; display: block; }
         .step-num { width: 28px; height: 28px; border-radius: 5px; flex-shrink: 0; background: var(--primary); color: var(--white); font-weight: 900; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; }
-
         .scale-card { background: var(--white); border: 1px solid var(--border-light); border-top: 3px solid var(--primary); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
         .scale-val { font-size: 1.85rem; font-weight: 900; color: var(--primary); line-height: 1.1; }
         .scale-label { margin-top: 6px; font-size: 0.84rem; color: var(--text-muted); }
@@ -119,7 +114,6 @@
         .doc-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
         .doc-card h3 { font-size: 0.98rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
         .doc-card p { font-size: 0.84rem; color: var(--text-muted); }
-
         .hero { background: linear-gradient(125deg, var(--primary) 0%, #0F172A 100%); color: var(--white); padding: 48px 0; }
         .hero-grid { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 32px; align-items: center; }
         .hero h1 { font-size: clamp(1.85rem, 3.6vw, 2.75rem); font-weight: 900; line-height: 1.1; margin-bottom: 14px; }
@@ -288,7 +282,7 @@
                         <div class="card card-gray"><div class="card-top"><span class="step-num">1</span><h3>Каталог</h3></div><p>Отфильтруйте металл по ГОСТ, длине и весу. Переключайте мм/м и кг/т и добавьте позиции в корзину.</p></div>
                         <div class="card card-gray"><div class="card-top"><span class="step-num">2</span><h3>Услуги</h3></div><p>В корзине отметьте резку в размер, гибку, покрытие, монтаж или инженерные работы.</p></div>
                         <div class="card card-gray"><div class="card-top"><span class="step-num">3</span><h3>Транспорт</h3></div><p>Укажите город. Система сама подберёт транспорт по весу и длине проката; при ручном выборе предупредит о рисках.</p></div>
-                        <div class="card card-gray"><div class="card-top"><span class="step-num">4</span><h3>Заявка</h3></div><p>Перенесите спецификацию в форму — заявка уйдёт в защищённый канал (Telegram, таблица и почта).</p></div>
+                        <div class="card card-gray"><div class="card-top"><span class="step-num">4</span><h3>Заявка</h3></div><p>Перенесите спецификацию в форму — заявка уйдёт в Telegram и таблицу.</p></div>
                     </div>
                 </div>
             </section>
@@ -834,7 +828,7 @@
             };
 
             if (!LEAD_WEBHOOK_URL) {
-                status.textContent = "Подключите LEAD_WEBHOOK_URL в коде: отправка без защищённого сервера отключена.";
+                status.textContent = "Не указан адрес приёмника заявок.";
                 return;
             }
 
@@ -846,13 +840,17 @@
             const timer = setTimeout(() => ctrl.abort(), 12000);
 
             try {
-                await fetch(LEAD_WEBHOOK_URL, {
-    method: "POST",
-    mode: "no-cors",
-    body: JSON.stringify(payload)
-});
+                const body = new URLSearchParams();
+                body.append("payload", JSON.stringify(payload));
 
-                status.textContent = "Заявка отправлена. Дублируем в журнал, Telegram и почту.";
+                await fetch(LEAD_WEBHOOK_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    signal: ctrl.signal,
+                    body
+                });
+
+                status.textContent = "Заявка отправлена. Проверяем таблицу и Telegram.";
                 e.target.reset();
                 cart = [];
                 document.getElementById("cartDelivery").value = "auto";
