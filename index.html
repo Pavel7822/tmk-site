@@ -645,7 +645,7 @@
             document.getElementById("order-form").scrollIntoView({ behavior: "smooth" });
         }));
 
-        const LEAD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxGWz3tJB7U0C8mw4q6gJSAiwx5pDTcy0X-PcQKX9pfmCWopkiWjDJ9m4yXgSZZ_mjR/exec";
+        const LEAD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyKKIfwOlQUGZpwmdU6fYKJhzNkKUgR_k--NaYfYa7gHlauXl4IbuKBWu3VbSwdNTdW/exec";
 
         const CATEGORIES = ["Все", "Трубы", "Листовой прокат", "Сортовой прокат", "Оцинкованный", "Нержавеющая сталь", "Цветные металлы", "Детали трубопровода", "Метизы и крепёж", "Качественные стали"];
         const FLEET = [
@@ -850,7 +850,7 @@
                     body
                 });
 
-                status.textContent = "Заявка отправлена. Проверяем таблицу и Telegram.";
+                status.textContent = "Заявка отправлена. Менеджер свяжется с вами в ближайшее время.";
                 e.target.reset();
                 cart = [];
                 document.getElementById("cartDelivery").value = "auto";
