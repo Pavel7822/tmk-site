@@ -269,6 +269,34 @@ header{border-bottom:1px solid #e5e9ec;box-shadow:0 3px 14px #0f172a0b}.header-i
 .qty-cell{display:flex;align-items:center;gap:5px;white-space:nowrap}.qty-cell input{width:78px}
 .catalog-empty{text-align:center;padding:24px;color:#64748b}
 @media(max-width:600px){.catalog-pagination{align-items:flex-start;flex-direction:column}.catalog-page-nav{width:100%;justify-content:space-between}.cat-pill small{display:none}.catalog-pagination .btn-sm{padding:7px 10px}}
+</style><style>
+.toolhub,.contact-strip{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;padding:24px;border:1px solid #dfe7ed;border-radius:12px;background:#fff;align-items:center}
+.toolhub h2,.contact-strip h2{color:var(--primary);font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.2;margin-bottom:9px}
+.toolhub p,.contact-strip p{color:var(--text-muted);font-size:.92rem;margin:0 0 15px}
+.toolhub-side,.contact-manager{padding:18px;background:#f2f6f9;border-radius:8px;min-width:0}
+.toolhub-side h3{margin:0 0 9px;color:var(--primary)}
+.toolhub-actions,.contact-actions,.import-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolhub-actions a,.contact-actions a{display:inline-flex;align-items:center;text-decoration:none}
+.contact-manager>strong,.contact-manager>a{display:block;color:var(--primary);margin-bottom:8px}
+.contact-manager .contact-actions{margin-top:12px}
+.product-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.gallery-card{display:block;text-decoration:none;color:var(--primary);background:white;overflow:hidden;border:1px solid #dce5eb;border-radius:10px}
+.gallery-card:hover{border-color:var(--accent)}
+.gallery-visual{position:relative;overflow:hidden;aspect-ratio:3/4;background:#e6edf2}
+.gallery-visual img{position:absolute;height:100%;width:400%;max-width:none;left:calc(var(--tile)*-100%);top:0;object-fit:fill}
+.gallery-card strong{display:block;font-size:.95rem;padding:13px}
+.gallery-note{color:var(--text-muted);font-size:.78rem;margin-top:12px}
+.file-import{margin:12px 0;border:1px solid #d7e2ea;border-radius:8px;background:#f7fafc;padding:11px 12px}
+.file-import summary{color:var(--primary);font-weight:800;cursor:pointer}
+.file-import-body{padding-top:12px}
+.file-import-body label{display:block;font-size:.83rem;font-weight:700;color:var(--primary);margin:7px 0}
+.file-import-body input,.file-import-body textarea{width:100%;min-width:0;border:1px solid #cbd6df;border-radius:6px;padding:9px;background:#fff;font:inherit;color:var(--text)}
+.file-import-body textarea{min-height:120px;resize:vertical;white-space:pre}
+.file-import-note,.draft-import-status{font-size:.8rem;color:var(--text-muted);line-height:1.45;margin:8px 0}
+.import-actions{margin:10px 0}.import-actions button:disabled{opacity:.42;cursor:not-allowed}
+.file-import-mail{display:inline-block;font-size:.82rem;color:var(--primary);font-weight:700;margin:4px 0}
+@media(max-width:850px){.toolhub,.contact-strip{grid-template-columns:1fr;padding:18px;gap:18px}.product-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.toolhub-actions a,.contact-actions a,.contact-actions button{font-size:.82rem}.gallery-card strong{font-size:.82rem;padding:10px}}
 </style></head>
 <body>
     <input class="tab-radio" type="radio" name="site-tab" id="tab-home" checked>
@@ -296,7 +324,7 @@ header{border-bottom:1px solid #e5e9ec;box-shadow:0 3px 14px #0f172a0b}.header-i
             <nav class="tabs-nav" id="mainNav" aria-label="Разделы сайта">
                 <label class="tab-label" for="tab-home">Главная</label>
                 <label class="tab-label" for="tab-catalog">Каталог</label>
-                <a class="header-link" href="#calculator">Калькулятор</a>
+                <a class="header-link" href="./tools.html#calc">Инструменты</a><a class="header-link" href="./tools.html#reference">Справочник</a>
                 <a class="header-link" href="#services">Услуги</a>
                 <a class="header-link" href="#structures">Металлоконструкции</a>
                 <a class="header-link" href="#certificates">Документы</a>
@@ -448,6 +476,9 @@ header{border-bottom:1px solid #e5e9ec;box-shadow:0 3px 14px #0f172a0b}.header-i
         <section id="services" class="bg-white"><div class="container"><div class="section-head"><h2 class="section-title">Собственное производство и услуги</h2><p class="section-subtitle">От закупки металла до готового изделия, обработки и доставки.</p></div><div class="grid-4"><article class="card service-card"><h3>Лазерная и плазменная резка</h3><p>Раскрой листов, заготовки, детали по чертежам.</p><button class="text-action" type="button" data-request="Лазерная и плазменная резка: ">Запросить расчёт →</button></article><article class="card service-card"><h3>Гибка и вальцовка</h3><p>Гибка плоского проката, изготовление гнутого швеллера и уголка.</p><button class="text-action" type="button" data-request="Гибка и вальцовка: ">Запросить расчёт →</button></article><article class="card service-card"><h3>Ёмкости и резервуары</h3><p>Изготовление по ТЗ, чертежам и согласованной спецификации.</p><button class="text-action" type="button" data-request="Ёмкости и резервуары: ">Запросить расчёт →</button></article><article class="card service-card"><h3>Опоры освещения и конструкции</h3><p>Опоры, каркасы, закладные, сварные металлоконструкции.</p><button class="text-action" type="button" data-request="Опоры освещения и конструкции: ">Запросить расчёт →</button></article><article class="card service-card"><h3>Настил и перфорированный лист</h3><p>Сварной решётчатый настил, перфорированный лист и детали.</p><button class="text-action" type="button" data-request="Настил и перфорированный лист: ">Запросить расчёт →</button></article><article class="card service-card"><h3>Прокладки и детали</h3><p>Уплотнительные прокладки и изготовление изделий по чертежам.</p><button class="text-action" type="button" data-request="Прокладки и детали: ">Запросить расчёт →</button></article><article class="card service-card"><h3>Покраска и цинкование</h3><p>Горячее, гальваническое, термодиффузионное и холодное цинкование.</p><button class="text-action" type="button" data-request="Покраска и цинкование: ">Запросить расчёт →</button></article><article class="card service-card"><h3>Комплектация и доставка</h3><p>Автомобильные, железнодорожные, авиа- и морские перевозки, сборные грузы.</p><button class="text-action" type="button" data-request="Комплектация и доставка: ">Запросить расчёт →</button></article></div></div></section>
 
 <section id="calculator" class="bg-gray"><div class="container"><div class="section-head"><h2 class="section-title">Калькулятор веса металла</h2><p class="section-subtitle">Предварительный расчёт теоретической массы для планирования закупки и логистики.</p></div><div class="calc-grid"><div class="calc-inputs"><div class="calc-fields"><label class="calc-field">Тип проката<select id="calcType"><option value="roundpipe">Труба круглая</option><option value="profile">Труба профильная</option><option value="sheet">Лист</option><option value="bar">Круг</option></select></label><label class="calc-field" id="calcAField"><span id="calcALabel">Диаметр, мм</span><input id="calcA" type="number" min="0.01" step="any" value="108"></label><label class="calc-field" id="calcBField" hidden>Высота, мм<input id="calcB" type="number" min="0.01" step="any" value="60"></label><label class="calc-field" id="calcTField">Толщина, мм<input id="calcT" type="number" min="0.01" step="any" value="4"></label><label class="calc-field">Длина, мм<input id="calcL" type="number" min="0.01" step="any" value="6000"></label><label class="calc-field">Количество, шт.<input id="calcQty" type="number" min="1" step="1" value="1"></label><label class="calc-field">Плотность, кг/м³<input id="calcDensity" type="number" min="0.01" step="any" value="7850"></label></div></div><div class="calc-output"><p>Вес всей партии</p><strong id="calcResult" aria-live="polite">—</strong><p class="calc-result" id="calcDetail"></p><p>Масса теоретическая; не учитывает допуски, радиусы углов профиля, покрытия и упаковку.</p><button class="btn" id="calcToLead" type="button">Добавить в заявку</button></div></div></div></section>
+<section id="tool-hub" class="bg-white"><div class="container"><div class="toolhub"><div><h2>Инструменты снабженца</h2><p>Рассчитайте вес, метраж, НДС, площадь обработки, раскрой, массу сборки и предварительную логистику. Найдите марку стали или ГОСТ.</p><div class="toolhub-actions"><a class="btn" href="./tools.html#calc">7 калькуляторов</a><a class="btn-sm" href="./tools.html#reference">Справочник сталей и ГОСТ</a><a class="btn-sm" href="./tools.html#constructor">Конструктор заявки</a></div></div><div class="toolhub-side"><h3>Отраслевые решения</h3><p>Машиностроение, строительство, нефтегаз, энергетика, горная, химическая и пищевая промышленность — комплектация под спецификацию.</p><a class="btn-sm" href="./tools.html#industries">Выбрать отрасль →</a></div></div></div></section>
+<section id="product-gallery" class="bg-gray"><div class="container"><div class="section-head"><h2 class="section-title">Продукция и металлообработка</h2><p class="section-subtitle">Основные категории поставок и услуг.</p></div><div class="product-gallery-grid"><a href="./truby.html" class="gallery-card"><div class="gallery-visual"><img src="./tmk-product-gallery.webp" alt="Трубы и профили — иллюстрация" loading="lazy" decoding="async" width="1600" height="533" style="--tile:0"></div><strong>Трубы и профили</strong></a><a href="./sortovoj-prokat.html" class="gallery-card"><div class="gallery-visual"><img src="./tmk-product-gallery.webp" alt="Листовой и сортовой прокат — иллюстрация" loading="lazy" decoding="async" width="1600" height="533" style="--tile:1"></div><strong>Листовой и сортовой прокат</strong></a><a href="./detali-truboprovodov.html" class="gallery-card"><div class="gallery-visual"><img src="./tmk-product-gallery.webp" alt="Трубопроводные детали и крепёж — иллюстрация" loading="lazy" decoding="async" width="1600" height="533" style="--tile:2"></div><strong>Трубопроводные детали и крепёж</strong></a><a href="./metalloobrabotka.html" class="gallery-card"><div class="gallery-visual"><img src="./tmk-product-gallery.webp" alt="Резка и обработка — иллюстрация" loading="lazy" decoding="async" width="1600" height="533" style="--tile:3"></div><strong>Резка и обработка</strong></a></div><p class="gallery-note">Изображения иллюстративные, не являются фотографиями склада или производственных площадок ТМК Урал. Фото конкретной партии — по запросу.</p></div></section>
+
         <section id="quality-control" class="bg-gray">
             <div class="container">
                 <div class="section-head">
@@ -622,7 +653,7 @@ header{border-bottom:1px solid #e5e9ec;box-shadow:0 3px 14px #0f172a0b}.header-i
                             </div>
                         </div>
                         <div class="form-group"><label for="message">Спецификация заказа *</label><textarea id="message" required placeholder="Наименование, размеры, марка стали, ГОСТ/ТУ, объём, срок поставки…"></textarea></div>
-                        <div class="attachment-note">Есть файл Excel, PDF или чертёж? Направьте его на <a href="mailto:info@tmk-ural.ru" data-brand="email" data-brand-href="mailto">info@tmk-ural.ru</a>, указав организацию. Текстовую заявку можно отправить прямо здесь.</div>
+                        <p id="draftImported" class="draft-import-status" role="status"></p><details class="file-import"><summary>Импорт спецификации из файла</summary><div class="file-import-body"><label for="specFile">Выберите XLSX, DOCX, PDF с текстом, CSV или TXT (до 8 МБ)</label><input id="specFile" type="file" accept=".xlsx,.docx,.pdf,.csv,.tsv,.txt"><p class="file-import-note">Документ читается только на вашем устройстве. В заявку переносится извлечённый текст, не исходный файл. Сканы, чертежи, старые XLS/DOC и большие спецификации направляйте на корпоративную почту.</p><label for="specPreview">Предварительный просмотр (можно редактировать или выделить фрагмент)</label><textarea id="specPreview" rows="7" placeholder="Извлечённый текст появится здесь"></textarea><p id="specStatus" class="file-import-note" role="status" aria-live="polite"></p><div class="import-actions"><button type="button" class="btn-sm" id="specAdd" disabled>Добавить всё / выделенное</button><button type="button" class="btn-sm" id="specCopy" disabled>Копировать текст</button></div><a class="file-import-mail" href="mailto:info@tmk-ural.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%A2%D0%9C%D0%9A%20%D0%A3%D1%80%D0%B0%D0%BB">Открыть почту для отправки оригинала ↗</a></div></details><div class="attachment-note">Есть чертёж или полный файл? Отправьте оригинал вложением на <a href="mailto:info@tmk-ural.ru" data-brand="email" data-brand-href="mailto">info@tmk-ural.ru</a>, указав организацию. Текстовую заявку отправляйте здесь.</div>
                         <label class="check-row" style="margin-bottom:14px;"><input type="checkbox" id="consent" required> Согласен на обработку персональных данных для расчёта КП</label>
                         <button type="submit" class="btn" id="submitBtn" style="width:100%;">Запросить расчёт КП</button>
                         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
@@ -630,6 +661,7 @@ header{border-bottom:1px solid #e5e9ec;box-shadow:0 3px 14px #0f172a0b}.header-i
                 </div>
             </div>
         </section>
+<section id="sales-contact" class="bg-white"><div class="container"><div class="contact-strip"><div><h2>Связаться с отделом продаж</h2><p>Пришлите спецификацию, чертёж или перечень продукции для расчёта КП.</p><div class="contact-actions"><a class="btn" href="tel:+79126664543">Позвонить в офис</a><a class="btn-sm" href="mailto:info@tmk-ural.ru">Почта</a></div></div><div class="contact-manager"><strong>Павел Кузьмичев · менеджер</strong><a href="tel:+79220336951">+7 (922) 033-69-51</a><div class="contact-actions"><a class="btn-sm" href="https://t.me/+79220336951" target="_blank" rel="noopener">Telegram</a><button type="button" class="btn-sm" id="copyMaxNumber">MAX — копировать номер</button><a class="btn-sm" href="mailto:120@tmku.ru">120@tmku.ru</a></div><p id="messengerStatus" class="file-import-note" role="status">В MAX найдите менеджера по указанному номеру. Доступность поиска зависит от настроек профиля.</p></div></div></div></section>
     </main>
 
     <div class="cart-overlay" id="cartOverlay"></div>
@@ -1064,5 +1096,5 @@ header{border-bottom:1px solid #e5e9ec;box-shadow:0 3px 14px #0f172a0b}.header-i
  ['calcType','calcA','calcB','calcT','calcL','calcQty','calcDensity'].forEach(id=>by(id).addEventListener('input',calc));by('calcToLead').addEventListener('click',()=>{if(calcLine)addRequest(calcLine);});calc();
 })();
 </script>
-</body>
+<script src="./tmk-import.js?v=4" defer></script></body>
 </html>
