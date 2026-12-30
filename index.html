@@ -258,7 +258,18 @@ header{border-bottom:1px solid #e5e9ec;box-shadow:0 3px 14px #0f172a0b}.header-i
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
     </style>
-</head>
+<style>
+#catalogStatus{display:block;color:var(--text-muted);font-size:.83rem;margin-top:5px}
+.cat-pill small{font-size:.68em;font-weight:600;opacity:.72;white-space:nowrap;margin-left:4px}
+.catalog-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;flex-wrap:wrap}
+.catalog-page-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.catalog-pagination label,.mass-unit-label{display:flex;align-items:center;gap:8px;font-size:.85rem}
+.catalog-pagination select,.mass-unit-label select{font:inherit;background:white;border:1px solid #cbd5e1;padding:6px;border-radius:6px}
+.catalog-pagination button:disabled{opacity:.42;cursor:not-allowed}
+.qty-cell{display:flex;align-items:center;gap:5px;white-space:nowrap}.qty-cell input{width:78px}
+.catalog-empty{text-align:center;padding:24px;color:#64748b}
+@media(max-width:600px){.catalog-pagination{align-items:flex-start;flex-direction:column}.catalog-page-nav{width:100%;justify-content:space-between}.cat-pill small{display:none}.catalog-pagination .btn-sm{padding:7px 10px}}
+</style></head>
 <body>
     <input class="tab-radio" type="radio" name="site-tab" id="tab-home" checked>
     <input class="tab-radio" type="radio" name="site-tab" id="tab-catalog">
@@ -390,18 +401,18 @@ header{border-bottom:1px solid #e5e9ec;box-shadow:0 3px 14px #0f172a0b}.header-i
         <div class="panel-catalog tab-panel">
             <section class="bg-gray">
                 <div class="container">
-                    <div class="section-head"><span class="section-kicker">Подбор по размерам и ГОСТ</span><h2 class="section-title">Каталог металлопроката и арматуры</h2></div>
+                    <div class="section-head"><span class="section-kicker">Подбор по размерам и ГОСТ</span><h2 class="section-title">Каталог промышленной продукции</h2></div>
                     <div class="catalog-cats" id="catButtons"></div>
                     <div class="subcat-bar" id="subcatButtons"></div>
                     <div class="size-chips" id="sizeChips"></div>
                     <div class="price-notice">
-                        Цена и актуальное наличие подтверждаются <strong>в коммерческом предложении</strong> — с учётом объёма, марки стали, резки и доставки. Не является публичной офертой.
+                        <strong>Справочник для подбора и запроса КП.</strong> Цена, наличие, соответствие размеров и марок стандартам, длины и исполнение подтверждаются менеджером. Масса теоретическая; без покрытий, упаковки и технологических припусков. <span id="catalogStatus" role="status">Подготовка каталога…</span>
                     </div>
                     <div class="filter-panel">
                         <div class="filter-top">
-                            <input type="text" id="searchInput" class="search-input" placeholder="Поиск по названию, марке стали, Ду/Ру или ГОСТ...">
+                            <input type="text" id="searchInput" class="search-input" placeholder="Например: 120×40×3 09Г2С, Ду100 Ру16, AISI 316L">
                             <label class="check-row" style="font-weight:700;color:var(--primary);">
-                                <input type="checkbox" id="onlyInStock"> Только в наличии
+                                <input type="checkbox" id="onlyInStock"> Только с расчётным весом
                             </label>
                             <div class="units-bar">
                                 <span>Размеры:</span>
@@ -414,22 +425,22 @@ header{border-bottom:1px solid #e5e9ec;box-shadow:0 3px 14px #0f172a0b}.header-i
                             <div class="f-group"><label>Длина (<span class="u-len">мм</span>)</label><div class="f-range"><input type="number" id="lenMin" placeholder="от"><input type="number" id="lenMax" placeholder="до"></div></div>
                             <div class="f-group"><label>Ширина / Ø / Ду (<span class="u-len">мм</span>)</label><div class="f-range"><input type="number" id="wMin" placeholder="от"><input type="number" id="wMax" placeholder="до"></div></div>
                             <div class="f-group"><label>Высота (<span class="u-len">мм</span>)</label><div class="f-range"><input type="number" id="hMin" placeholder="от"><input type="number" id="hMax" placeholder="до"></div></div>
-                            <div class="f-group"><label>Толщина / Ру (<span class="u-len">мм</span>)</label><div class="f-range"><input type="number" id="tMin" placeholder="от" step="0.1"><input type="number" id="tMax" placeholder="до" step="0.1"></div></div>
+                            <div class="f-group"><label>Толщина (<span class="u-len">мм</span>)</label><div class="f-range"><input type="number" id="tMin" placeholder="от" step="0.1"><input type="number" id="tMax" placeholder="до" step="0.1"></div></div>
                             <div class="f-group"><label>Вес ед. (<span class="u-wt">кг</span>)</label><div class="f-range"><input type="number" id="wtMin" placeholder="от" step="0.1"><input type="number" id="wtMax" placeholder="до" step="0.1"></div></div>
                         </div>
                         <div class="filter-footer">
-                            <span id="foundCount">Найдено позиций: 0</span>
+                            <span id="foundCount" aria-live="polite">Подготовка каталога…</span><label class="mass-unit-label">Ед. заказа <select id="massUnitFilter"><option value="">Все</option><option value="м">м</option><option value="шт">шт.</option><option value="м²">м²</option><option value="кг">кг</option><option value="усл.">усл.</option></select></label>
                             <button type="button" class="btn-sm" id="resetFiltersBtn">Сбросить фильтры</button>
                         </div>
                     </div>
                     <div class="table-wrap">
                         <table class="catalog-table">
                             <thead>
-                                <tr><th>Позиция / Марка / ГОСТ</th><th>Ширина / Ø</th><th>Высота</th><th>Толщина</th><th>Длина</th><th>Вес ед.</th><th>Остаток</th><th>Цена</th><th>Кол-во</th><th></th></tr>
+                                <tr><th>Позиция / Марка / ГОСТ</th><th>Ширина / Ø / Ду</th><th>Высота</th><th>Толщина / Ру</th><th>Длина</th><th>Вес / ед.</th><th>Наличие</th><th>Цена</th><th>Кол-во</th><th></th></tr>
                             </thead>
                             <tbody id="catalogBody"></tbody>
                         </table>
-                    </div><div class="catalog-missing"><div><strong>Не нашли нужную позицию?</strong><p>Подберём нестандартный размер, марку стали, продукцию по ТУ или чертежу.</p></div><a class="btn" href="#order-form">Отправить запрос</a></div>
+                    </div><div class="catalog-pagination"><label>Строк на странице <select id="pageSize"><option value="24">24</option><option value="36" selected>36</option><option value="72">72</option></select></label><div class="catalog-page-nav"><button type="button" class="btn-sm" id="pagePrev" disabled>← Назад</button><span id="pageInfo" aria-live="polite">Стр. 1 / 1</span><button type="button" class="btn-sm" id="pageNext" disabled>Вперёд →</button></div></div><div class="catalog-missing"><div><strong>Не нашли нужную позицию?</strong><p>Подберём нестандартный размер, марку стали, продукцию по ТУ или чертежу.</p></div><a class="btn" href="#order-form">Отправить запрос</a></div>
                 </div>
             </section>
         </div>
@@ -676,7 +687,7 @@ header{border-bottom:1px solid #e5e9ec;box-shadow:0 3px 14px #0f172a0b}.header-i
         </div>
     </footer>
 
-    <script src="./catalog.js"></script>
+    <script src="./catalog.js?v=3"></script>
     <script>
         const BRAND_CONFIG = {
             shortName: "ТМК Урал",
@@ -712,175 +723,175 @@ header{border-bottom:1px solid #e5e9ec;box-shadow:0 3px 14px #0f172a0b}.header-i
 
         const LEAD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyKKIfwOlQUGZpwmdU6fYKJhzNkKUgR_k--NaYfYa7gHlauXl4IbuKBWu3VbSwdNTdW/exec";
 
-        const CATEGORIES = [
-            "Все", "Трубы", "Листовой прокат", "Сортовой прокат",
-            "Трубопроводная арматура", "Детали трубопроводов",
-            "Оцинкованный", "Нержавеющая сталь", "Цветные металлы",
-            "Метизы и крепёж", "Качественные стали"
-        ];
-        const SIZE_CHIPS = ["Все", "40", "50", "57", "60", "80", "100", "108", "150", "159"];
+        const CATALOG = [], byId = new Map(), byCat = new Map(), subMap = new Map();
+        const CATEGORIES = ['Все', ...(window.TMK_CATEGORIES || [])];
+        const SIZE_CHIPS = ['Все','40','50','57','60','80','100','108','150','159','219','325'];
         const FLEET = [
             { name: "Газель", maxWt: 1500, maxLen: 4200, maxW: 2000, maxH: 1800 },
             { name: "5 т", maxWt: 5000, maxLen: 6200, maxW: 2400, maxH: 2300 },
             { name: "10 т", maxWt: 10000, maxLen: 8500, maxW: 2450, maxH: 2500 },
             { name: "20 т", maxWt: 20000, maxLen: 13600, maxW: 2450, maxH: 2650 }
         ];
-        const FALLBACK_CATALOG = [
-            { id: 1, cat: "Трубы", sub: "Профильные", name: "Труба профильная 40×40×2", steel: "Ст3сп", gost: "ГОСТ 30245-2003", w: 40, h: 40, t: 2, len: 6000, wt: 14.5, stock: "in", price: null, priceMode: "request" },
-            { id: 2, cat: "Листовой прокат", sub: "Лист г/к", name: "Лист г/к 4×1500×6000", steel: "Ст3сп", gost: "ГОСТ 19903-2015", w: 1500, h: 0, t: 4, len: 6000, wt: 282.6, stock: "in", price: null, priceMode: "request" },
-            { id: 3, cat: "Трубопроводная арматура", sub: "Задвижки", name: "Задвижка клиновая 30с41нж Ду100 Ру16", steel: "25Л", gost: "ГОСТ 5762-2002", w: 100, h: 100, t: 16, len: 292, wt: 46.0, stock: "in", price: null, priceMode: "request" },
-            { id: 4, cat: "Детали трубопроводов", sub: "Отводы", name: "Отвод крутоизогнутый 90° 108×4", steel: "09Г2С", gost: "ГОСТ 17375-2001", w: 108, h: 108, t: 4, len: 152, wt: 2.95, stock: "in", price: null, priceMode: "request" }
-        ];
-        const CATALOG = Array.isArray(window.EXTERNAL_CATALOG) && window.EXTERNAL_CATALOG.length ? window.EXTERNAL_CATALOG : FALLBACK_CATALOG;
-        const STOCK_LABEL = { in: ["В наличии", "stock-in"], order: ["Под заказ", "stock-order"], long: ["5–7 дней", "stock-long"] };
-
-        let activeCat = "Все", activeSub = "Все", activeChip = "Все", onlyInStock = false, lenUnit = "mm", wtUnit = "kg", cart = [], isSubmitting = false;
-        const fmtLen = v => !v ? "—" : (lenUnit === "mm" ? v + " мм" : (v / 1000).toFixed(2) + " м");
-        const fmtWt = v => wtUnit === "kg" ? v.toFixed(1) + " кг" : (v / 1000).toFixed(3) + " т";
-
-        function detectVehicle() {
-            if (!cart.length) return "—";
-            const totalWt = cart.reduce((s, x) => s + x.wt * x.qty, 0);
-            const maxLen = Math.max(...cart.map(x => x.len || 0));
-            const maxW = Math.max(...cart.map(x => x.w || 0));
-            const maxH = Math.max(...cart.map(x => x.h || 0));
-            const cutActive = document.getElementById("svcCut").checked;
-            const fit = FLEET.find(v => totalWt <= v.maxWt && (cutActive || maxLen <= v.maxLen) && maxW <= v.maxW && maxH <= v.maxH);
-            return fit ? fit.name : "20 т+ (несколько машин)";
+        let activeCat="Все", activeSub="Все", activeChip="Все", onlyInStock=false, lenUnit="mm", wtUnit="kg", cart=[], isSubmitting=false;
+        let catalogState='idle', matches=[], page=1, pageSize=36, expected=0, searchTimer, worker;
+        const el=id=>document.getElementById(id);
+        const h=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const nfmt=(v,maximumFractionDigits=3)=>v.toLocaleString('ru-RU',{maximumFractionDigits});
+        const fmtLen=v=>v==null||v===0?'—':lenUnit==='mm'?nfmt(v)+' мм':nfmt(v/1000,4)+' м';
+        const fmtWt=v=>v==null?'уточнить':wtUnit==='kg'?nfmt(v,4)+' кг':nfmt(v/1000,6)+' т';
+        const qtyFmt=v=>nfmt(v,3);
+        const norm=window.TMK_NORMALIZE || (v=>String(v??'').toLowerCase());
+        const massInfo=()=>({known:cart.reduce((s,x)=>s+(x.wt==null?0:x.wt*x.qty),0),missing:cart.filter(x=>x.wt==null).length});
+        function weightSummary(){
+            const m=massInfo();
+            return m.missing?'Известная масса: '+fmtWt(m.known)+'; уточнить '+m.missing+' поз.':'Расчётная масса: '+fmtWt(m.known);
         }
-
-        function checkFleetFit(selected) {
-            const warnEl = document.getElementById("fleetWarning");
-            if (!cart.length || selected === "auto") { warnEl.classList.remove("show"); return; }
-            const spec = FLEET.find(v => v.name === selected);
-            if (!spec) return;
-            const totalWt = cart.reduce((s, x) => s + x.wt * x.qty, 0);
-            const maxLen = Math.max(...cart.map(x => x.len || 0));
-            const maxW = Math.max(...cart.map(x => x.w || 0));
-            const maxH = Math.max(...cart.map(x => x.h || 0));
-            const cutActive = document.getElementById("svcCut").checked;
-            const reasons = [];
-            if (totalWt > spec.maxWt) reasons.push("весу");
-            if (!cutActive && maxLen > spec.maxLen) reasons.push("длине проката");
-            if (maxW > spec.maxW) reasons.push("ширине");
-            if (maxH > spec.maxH) reasons.push("высоте / габариту");
-            if (reasons.length) {
-                warnEl.innerHTML = `Для «${selected}» возможны ограничения по ${reasons.join(", ")}. Рекомендуем: <strong>${detectVehicle()}</strong>. <button type="button" id="applyAutoFleet" style="border:0;background:none;text-decoration:underline;font-weight:800;cursor:pointer;color:var(--primary);">Вернуть автоподбор</button>`;
-                warnEl.classList.add("show");
-                document.getElementById("applyAutoFleet").onclick = () => {
-                    document.getElementById("cartDelivery").value = "auto";
-                    checkFleetFit("auto");
-                };
-            } else {
-                warnEl.classList.remove("show");
+        function transportKnown(){return cart.every(x=>x.wt!=null&&x.len!=null&&x.unit==='шт'&&x.w!=null);}
+        function detectVehicle(){
+            if(!cart.length)return '—';
+            if(!transportKnown())return 'уточнить габариты и упаковку';
+            const {known}=massInfo(), maxLen=Math.max(...cart.map(x=>x.len||0)), maxW=Math.max(...cart.map(x=>x.w||0)), maxH=Math.max(...cart.map(x=>x.h||x.t||0));
+            const fit=FLEET.find(v=>known<=v.maxWt&&maxLen<=v.maxLen&&maxW<=v.maxW&&maxH<=v.maxH);
+            return fit?'ориентир: '+fit.name:'индивидуальный подбор';
+        }
+        function checkFleetFit(selected){
+            const warn=el('fleetWarning');
+            if(!cart.length||selected==='auto'){warn.classList.remove('show');return;}
+            const spec=FLEET.find(v=>v.name===selected);
+            if(!spec){warn.classList.remove('show');return;}
+            if(!transportKnown()){warn.textContent='Для подтверждения транспорта нужны фактические длины, масса и габариты упаковки.';warn.classList.add('show');return;}
+            const m=massInfo(), reasons=[];
+            if(m.known>spec.maxWt)reasons.push('масса');
+            if(cart.some(x=>x.len>spec.maxLen))reasons.push('длина');
+            if(cart.some(x=>x.w>spec.maxW||(x.h||x.t||0)>spec.maxH))reasons.push('габариты');
+            warn.textContent=reasons.length?'Возможны ограничения: '+reasons.join(', ')+'. '+detectVehicle():'';warn.classList.toggle('show',!!reasons.length);
+        }
+        function appendRows(rows){
+            for(const x of rows){
+                CATALOG.push(x);byId.set(x.id,x);
+                if(!byCat.has(x.cat)){byCat.set(x.cat,[]);subMap.set(x.cat,new Set());}
+                byCat.get(x.cat).push(x);subMap.get(x.cat).add(x.sub);
             }
         }
-
-        function renderCatButtons() {
-            const box = document.getElementById("catButtons");
-            box.innerHTML = CATEGORIES.map(c => `<button type="button" class="cat-pill ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
-            box.querySelectorAll("button").forEach(b => b.onclick = () => {
-                activeCat = b.dataset.cat;
-                activeSub = "Все";
-                renderCatButtons();
-                renderSubcatButtons();
-                renderCatalog();
+        function finishCatalog(){
+            catalogState='ready';
+            el('catalogStatus').textContent='Справочник: '+nfmt(CATALOG.length,0)+' вариантов. Размеры, марки и исполнение необходимо подтвердить при расчёте КП.';
+            renderCatButtons();renderSubcatButtons();renderCatalog();
+        }
+        function startCatalog(){
+            if(['loading','ready','fallback'].includes(catalogState))return;
+            catalogState='loading';
+            el('catalogStatus').textContent='Загружаем справочник…';
+            renderPage();
+            if(typeof window.TMK_BUILD_CATALOG!=='function'){
+                catalogState='error';el('catalogStatus').textContent='Каталог не загрузился. Обновите страницу или отправьте заявку вручную.';renderCatalog();return;
+            }
+            const fallback=()=>{
+                if(worker)worker.terminate();
+                if(catalogState==='ready'||catalogState==='fallback')return;
+                catalogState='fallback';CATALOG.length=0;byId.clear();byCat.clear();subMap.clear();
+                el('catalogStatus').textContent='Подготовка справочника…';
+                setTimeout(()=>{
+                    try{appendRows(window.TMK_BUILD_CATALOG());finishCatalog();}
+                    catch(_){catalogState='error';el('catalogStatus').textContent='Не удалось загрузить каталог. Запросить товар можно через форму.';renderCatalog();}
+                },50);
+            };
+            // Worker устраняет тяжёлую генерацию и нормализацию строк в основном потоке.
+            try{
+                if(location.protocol==='file:'||!window.Worker){fallback();return;}
+                worker=new Worker('./catalog.js?v=3');
+                worker.onmessage=e=>{
+                    const m=e.data;
+                    if(m.type==='meta'){expected=m.total;el('catalogStatus').textContent='Загружаем '+nfmt(expected,0)+' вариантов…';}
+                    else if(m.type==='batch'){appendRows(m.rows);}
+                    else if(m.type==='done'){worker.terminate();finishCatalog();}
+                    else if(m.type==='error')fallback();
+                };
+                worker.onerror=()=>fallback();
+            }catch(_){fallback();}
+        }
+        function renderCatButtons(){
+            const box=el('catButtons');
+            box.innerHTML=CATEGORIES.map(c=>'<button type="button" class="cat-pill '+(c===activeCat?'active':'')+'" data-cat="'+h(c)+'">'+h(c)+(catalogState==='ready'?' <small>'+nfmt(c==='Все'?CATALOG.length:(byCat.get(c)||[]).length,0)+'</small>':'')+'</button>').join('');
+            box.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+                activeCat=b.dataset.cat;activeSub='Все';activeChip='Все';
+                renderCatButtons();renderSubcatButtons();renderSizeChips();renderCatalog();
             });
         }
-
-        function renderSubcatButtons() {
-            const box = document.getElementById("subcatButtons");
-            const source = activeCat === "Все" ? CATALOG : CATALOG.filter(x => x.cat === activeCat);
-            const subs = ["Все", ...new Set(source.map(x => x.sub).filter(Boolean))];
-            if (subs.length <= 1) { box.innerHTML = ""; return; }
-            box.innerHTML = subs.map(s => `<button type="button" class="sub-pill ${s === activeSub ? "active" : ""}" data-sub="${s}">${s}</button>`).join("");
-            box.querySelectorAll("button").forEach(b => b.onclick = () => {
-                activeSub = b.dataset.sub;
-                renderSubcatButtons();
-                renderCatalog();
+        function renderSubcatButtons(){
+            const box=el('subcatButtons');
+            if(activeCat==='Все'){box.innerHTML='';return;}
+            const subs=['Все',...(subMap.get(activeCat)||[])];
+            box.innerHTML=subs.map(s=>'<button type="button" class="sub-pill '+(s===activeSub?'active':'')+'" data-sub="'+h(s)+'">'+h(s)+'</button>').join('');
+            box.querySelectorAll('button').forEach(b=>b.onclick=()=>{activeSub=b.dataset.sub;renderSubcatButtons();renderCatalog();});
+        }
+        function renderSizeChips(){
+            const box=el('sizeChips');
+            box.innerHTML='<span class="size-chips-label">Быстрый размер / Ду:</span>'+SIZE_CHIPS.map(ch=>'<button type="button" class="chip-btn '+(ch===activeChip?'active':'')+'" data-chip="'+ch+'">'+ch+'</button>').join('');
+            box.querySelectorAll('button').forEach(b=>b.onclick=()=>{activeChip=b.dataset.chip;renderSizeChips();renderCatalog();});
+        }
+        const numVal=(id,m)=>el(id).value===''?null:Number(el(id).value)*m;
+        const within=(v,min,max)=> (min===null&&max===null)||(v!=null&&(min===null||v>=min)&&(max===null||v<=max));
+        function renderCatalog(){
+            page=1;
+            const source=activeCat==='Все'?CATALOG:(byCat.get(activeCat)||[]);
+            const terms=norm(el('searchInput').value).split(' ').filter(Boolean);
+            const lm=lenUnit==='m'?1000:1,wm=wtUnit==='t'?1000:1;
+            const bounds=['len','w','h','t','wt'].map(p=>[p,numVal(p+'Min',p==='wt'?wm:lm),numVal(p+'Max',p==='wt'?wm:lm)]);
+            const chip=activeChip==='Все'?null:Number(activeChip), unitFilter=el('massUnitFilter').value;
+            if(catalogState!=='ready'){matches=[];renderPage();return;}
+            matches=source.filter(x=>
+                (activeSub==='Все'||x.sub===activeSub)&&(!onlyInStock||x.wt!=null)&&
+                (!unitFilter||x.unit===unitFilter)&&
+                (chip===null||[x.w,x.h,x.dn].includes(chip))&&
+                terms.every(term=>{
+                    if(!x.search.includes(term))return false;
+                    // Полная размерная цепочка: 120x40x3 не совпадает с 120x40x3.5.
+                    if(/^\d+(?:\.\d+)?(?:x\d+(?:\.\d+)?)+$/.test(term)){
+                        let i=x.search.indexOf(term);
+                        while(i!==-1){
+                            const prev=x.search[i-1]||'',next=x.search[i+term.length]||'';
+                            if(!/[\d.x]/.test(prev)&&!/[\d.x]/.test(next))return true;
+                            i=x.search.indexOf(term,i+1);
+                        }
+                        return false;
+                    }
+                    return true;
+                })&&bounds.every(([p,min,max])=>within(p==='w'?(x.w??x.dn):x[p],min,max)));
+            renderPage();
+        }
+        function renderPage(){
+            const count=matches.length,pages=Math.max(1,Math.ceil(count/pageSize));page=Math.max(1,Math.min(page,pages));
+            const first=(page-1)*pageSize, rows=matches.slice(first,first+pageSize);
+            el('foundCount').textContent=catalogState==='ready'?'Найдено вариантов: '+nfmt(count,0):'Подготовка каталога…';
+            el('pageInfo').textContent=count?nfmt(first+1,0)+'–'+nfmt(Math.min(first+pageSize,count),0)+' из '+nfmt(count,0)+' · Стр. '+page+' / '+pages:'Стр. 1 / 1';
+            el('pagePrev').disabled=page===1;el('pageNext').disabled=page>=pages;
+            el('catalogBody').innerHTML=rows.map(x=>{
+                const per=x.unit==='шт'?'шт.':x.unit==='усл.'?'усл.':x.unit;
+                const known=x.wt==null?'—':(x.unit==='кг'?'1 кг/кг':'≈ '+fmtWt(x.wt)+'/'+per);
+                const step=x.unit==='шт'||x.unit==='усл.'?'1':'0.001';
+                return '<tr><td><strong>'+h(x.name)+'</strong><span class="gost-tag">'+h(x.steel)+' · '+h(x.gost)+' · '+h(x.sub)+'</span></td>'+
+                    '<td>'+h(x.dn!=null?'Ду '+x.dn:fmtLen(x.w))+'</td><td>'+h(fmtLen(x.h))+'</td><td>'+h(x.pn!=null?'Ру '+x.pn:fmtLen(x.t))+'</td><td>'+h(fmtLen(x.len))+'</td>'+
+                    '<td><strong>'+h(known)+'</strong></td><td><span class="stock-status stock-order">Уточнить</span></td><td><span class="price-badge">По запросу</span></td>'+
+                    '<td><div class="qty-cell"><input aria-label="Количество '+h(x.name)+'" type="number" class="qty-input" id="qty-'+x.id+'" value="1" min="'+step+'" step="'+step+'"><span>'+h(per)+'</span></div></td>'+
+                    '<td><button type="button" class="btn-sm add-btn" data-id="'+x.id+'">В заявку</button></td></tr>';
+            }).join('')||'<tr><td colspan="10" class="catalog-empty">'+(catalogState==='ready'?'Нет совпадений. Сбросьте фильтры или подайте запрос на нестандартную позицию.':catalogState==='error'?'Каталог недоступен. Используйте форму заявки.':catalogState==='idle'?'Откройте каталог для подбора.':'Загрузка справочника…')+'</td></tr>';
+            el('catalogBody').querySelectorAll('.add-btn').forEach(b=>b.onclick=()=>{
+                const x=byId.get(+b.dataset.id), input=el('qty-'+x.id), q=Number(input.value);
+                if(!Number.isFinite(q)||q<=0||q>1e9||!input.checkValidity()){input.reportValidity();return;}
+                const ex=cart.find(a=>a.id===x.id);if(ex)ex.qty=Math.round((ex.qty+q)*1000)/1000;else cart.push({...x,qty:q});
+                b.textContent='✓ Добавлено';b.classList.add('added');setTimeout(()=>{b.textContent='В заявку';b.classList.remove('added');},800);
+                renderCart();openCart();
             });
         }
-
-        function renderSizeChips() {
-            const box = document.getElementById("sizeChips");
-            box.innerHTML = `<span class="size-chips-label">Быстрый размер / Ду:</span>` + SIZE_CHIPS.map(ch =>
-                `<button type="button" class="chip-btn ${ch === activeChip ? "active" : ""}" data-chip="${ch}">${ch === "Все" ? "Все" : ch}</button>`
-            ).join("");
-            box.querySelectorAll("button").forEach(b => b.onclick = () => {
-                activeChip = b.dataset.chip;
-                renderSizeChips();
-                renderCatalog();
-            });
+        function renderCart(){
+            el('cartCount').textContent=cart.length;
+            el('cartTotalWeight').textContent=weightSummary()+' · '+detectVehicle();
+            el('cartBody').innerHTML=cart.map(x=>'<div class="cart-item"><div><strong>'+h(x.name)+'</strong><div style="font-size:.76rem;color:var(--text-muted)">'+h(x.steel)+' · '+h(x.gost)+'<br>'+qtyFmt(x.qty)+' '+h(x.unit)+' · '+(x.wt==null?'массу уточнить':'≈ '+fmtWt(x.wt*x.qty))+'</div></div><button type="button" class="btn-sm" data-remove="'+x.id+'" aria-label="Удалить">✕</button></div>').join('')||'<p style="color:#64748B;text-align:center;margin-top:20px;">Корзина пуста — добавьте позиции для расчёта КП</p>';
+            el('cartBody').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{cart=cart.filter(x=>x.id!==+b.dataset.remove);renderCart();});
+            checkFleetFit(el('cartDelivery').value);
         }
-
-        const numVal = (id, m) => document.getElementById(id).value === "" ? null : parseFloat(document.getElementById(id).value) * m;
-
-        function renderCatalog() {
-            const q = document.getElementById("searchInput").value.trim().toLowerCase();
-            const lm = lenUnit === "m" ? 1000 : 1, wm = wtUnit === "t" ? 1000 : 1;
-            const [lenMin, lenMax] = [numVal("lenMin", lm), numVal("lenMax", lm)];
-            const [wMin, wMax] = [numVal("wMin", lm), numVal("wMax", lm)];
-            const [hMin, hMax] = [numVal("hMin", lm), numVal("hMax", lm)];
-            const [tMin, tMax] = [numVal("tMin", lm), numVal("tMax", lm)];
-            const [wtMin, wtMax] = [numVal("wtMin", wm), numVal("wtMax", wm)];
-            const rows = CATALOG.filter(item => {
-                const chipMatch = activeChip === "Все" || [item.w, item.h, item.t].some(v => String(v) === activeChip) || item.name.includes(activeChip);
-                return (activeCat === "Все" || item.cat === activeCat) &&
-                    (activeSub === "Все" || item.sub === activeSub) &&
-                    (!onlyInStock || item.stock === "in") &&
-                    chipMatch &&
-                    (!q || (item.name + " " + (item.sub || "") + " " + item.steel + " " + item.gost + " " + item.cat).toLowerCase().includes(q)) &&
-                    (lenMin === null || item.len >= lenMin) && (lenMax === null || item.len <= lenMax) &&
-                    (wMin === null || item.w >= wMin) && (wMax === null || item.w <= wMax) &&
-                    (hMin === null || item.h >= hMin) && (hMax === null || item.h <= hMax) &&
-                    (tMin === null || item.t >= tMin) && (tMax === null || item.t <= tMax) &&
-                    (wtMin === null || item.wt >= wtMin) && (wtMax === null || item.wt <= wtMax);
-            });
-            document.getElementById("foundCount").textContent = "Найдено позиций: " + rows.length;
-            document.getElementById("catalogBody").innerHTML = rows.map(item => {
-                const [stText, stCls] = STOCK_LABEL[item.stock] || STOCK_LABEL.order;
-                const isRequest = item.priceMode === "request" || !item.price;
-                const priceCell = isRequest
-                    ? `<span class="price-badge">Цена по запросу</span><span class="price-sub">после заявки</span>`
-                    : `<strong>${item.price} ₽</strong>`;
-                const btnLabel = isRequest ? "Запросить КП" : "+ В корзину";
-                return `<tr>
-                    <td><strong>${item.name}</strong><span class="gost-tag">${item.steel} · ${item.gost}${item.sub ? " · " + item.sub : ""}</span></td>
-                    <td>${fmtLen(item.w)}</td><td>${fmtLen(item.h)}</td><td>${fmtLen(item.t)}</td><td>${fmtLen(item.len)}</td>
-                    <td><strong>${fmtWt(item.wt)}</strong></td>
-                    <td><span class="stock-status ${stCls}">${stText}</span></td>
-                    <td>${priceCell}</td>
-                    <td><input type="number" class="qty-input" id="qty-${item.id}" value="1" min="1"></td>
-                    <td><button type="button" class="btn-sm add-btn" data-id="${item.id}">${btnLabel}</button></td>
-                </tr>`;
-            }).join("") || `<tr><td colspan="10" style="text-align:center;padding:24px;color:#64748B;">Ничего не найдено</td></tr>`;
-            document.querySelectorAll(".add-btn").forEach(btn => btn.onclick = () => {
-                const id = +btn.dataset.id;
-                const item = CATALOG.find(x => x.id === id);
-                const qty = Math.max(1, parseInt(document.getElementById("qty-" + id).value || "1", 10));
-                const ex = cart.find(x => x.id === id);
-                if (ex) ex.qty += qty; else cart.push({ ...item, qty });
-                btn.textContent = "✓ В КП"; btn.classList.add("added");
-                const badge = document.getElementById("cartCount");
-                badge.classList.remove("pulse"); void badge.offsetWidth; badge.classList.add("pulse");
-                setTimeout(() => { btn.textContent = (item.priceMode === "request" || !item.price) ? "Запросить КП" : "+ В корзину"; btn.classList.remove("added"); }, 800);
-                renderCart(); openCart();
-            });
-        }
-
-        function renderCart() {
-            const totalQty = cart.reduce((s, x) => s + x.qty, 0);
-            const totalWt = cart.reduce((s, x) => s + x.wt * x.qty, 0);
-            document.getElementById("cartCount").textContent = totalQty;
-            document.getElementById("cartTotalWeight").textContent = `${fmtWt(totalWt)} · ${detectVehicle()}`;
-            document.getElementById("cartBody").innerHTML = cart.map(x => `
-                <div class="cart-item">
-                    <div><strong>${x.name}</strong><div style="font-size:0.76rem;color:var(--text-muted);">${x.qty} шт. · ${fmtWt(x.wt * x.qty)} · расчёт после заявки</div></div>
-                    <button type="button" class="btn-sm" onclick="removeItem(${x.id})">✕</button>
-                </div>`).join("") || `<p style="color:#64748B;text-align:center;margin-top:20px;">Корзина пуста — добавьте позиции для расчёта КП</p>`;
-            checkFleetFit(document.getElementById("cartDelivery").value);
-        }
-        window.removeItem = id => { cart = cart.filter(x => x.id !== id); renderCart(); };
+        window.removeItem=id=>{cart=cart.filter(x=>x.id!==id);renderCart();};
 
         const cartDrawer = document.getElementById("cartDrawer"), cartOverlay = document.getElementById("cartOverlay");
         const openCart = () => { cartDrawer.classList.add("open"); cartOverlay.classList.add("open"); };
@@ -900,21 +911,17 @@ header{border-bottom:1px solid #e5e9ec;box-shadow:0 3px 14px #0f172a0b}.header-i
 
         document.getElementById("transferCartBtn").onclick = () => {
             if (!cart.length) return;
-            const cityVal = document.getElementById("cartCity").value.trim();
-            const delivVal = document.getElementById("cartDelivery").value;
+            const cityVal = el("cartCity").value.trim(), delivVal = el("cartDelivery").value;
             const vehicle = delivVal === "auto" ? detectVehicle() : delivVal;
-            if (cityVal) document.getElementById("city").value = cityVal;
-            document.getElementById("deliveryType").value = delivVal === "auto" ? "Автоподбор" : delivVal;
-            const svcs = [...cartServicesBox.querySelectorAll("input:checked")].map(x => x.value);
-            const totalWt = cart.reduce((s, x) => s + x.wt * x.qty, 0);
-            const block = cart.map((x, i) => `${i + 1}. ${x.name} (${x.steel}, ${x.gost}) — ${x.qty} шт. (~${fmtWt(x.wt * x.qty)}) [цена по запросу]`).join("\n")
-                + `\nВес: ${fmtWt(totalWt)} | Транспорт: ${vehicle}`
-                + (cityVal ? `\nДоставка: ${cityVal}` : "")
-                + (svcs.length ? `\nУслуги: ${svcs.join(", ")}` : "");
-            const msg = document.getElementById("message");
-            msg.value = msg.value.trim() ? msg.value.trim() + "\n\n---\n" + block : block;
-            closeCart();
-            document.getElementById("order-form").scrollIntoView({ behavior: "smooth" });
+            if(cityVal)el("city").value=cityVal;
+            el("deliveryType").value=delivVal==="auto"?"Автоподбор":delivVal;
+            const svcs=[...cartServicesBox.querySelectorAll("input:checked")].map(x=>x.value);
+            const block=cart.map((x,i)=>(i+1)+'. '+x.name+(x.len?' L='+x.len+' мм':'')+' ('+x.steel+', '+x.gost+') — '+qtyFmt(x.qty)+' '+x.unit+'; '+(x.wt==null?'масса уточняется':'теоретическая масса '+fmtWt(x.wt*x.qty))).join('\n')
+                +'\n'+weightSummary()+' | Транспорт: '+vehicle
+                +(cityVal?'\nДоставка: '+cityVal:'')+(svcs.length?'\nУслуги: '+svcs.join(', '):'');
+            const msg=el('message');
+            msg.value=msg.value.trim()?msg.value.trim()+'\n\n---\n'+block:block;
+            closeCart();el('order-form').scrollIntoView({behavior:'smooth'});
         };
 
         document.getElementById("leadForm").addEventListener("submit", async e => {
@@ -994,8 +1001,13 @@ header{border-bottom:1px solid #e5e9ec;box-shadow:0 3px 14px #0f172a0b}.header-i
             renderCatalog(); renderCart();
         });
         document.getElementById("onlyInStock").addEventListener("change", e => { onlyInStock = e.target.checked; renderCatalog(); });
-        ["searchInput", "lenMin", "lenMax", "wMin", "wMax", "hMin", "hMax", "tMin", "tMax", "wtMin", "wtMax"].forEach(id => document.getElementById(id).addEventListener("input", renderCatalog));
+        ["searchInput", "lenMin", "lenMax", "wMin", "wMax", "hMin", "hMax", "tMin", "tMax", "wtMin", "wtMax"].forEach(id => document.getElementById(id).addEventListener("input", () => {clearTimeout(searchTimer);searchTimer=setTimeout(renderCatalog,160);}));
+        el('pagePrev').onclick=()=>{page--;renderPage();};
+        el('pageNext').onclick=()=>{page++;renderPage();};
+        el('pageSize').onchange=()=>{pageSize=Number(el('pageSize').value)||36;page=1;renderPage();};
+        el('massUnitFilter').onchange=renderCatalog;
         document.getElementById("resetFiltersBtn").onclick = () => {
+            el('massUnitFilter').value='';
             ["searchInput", "lenMin", "lenMax", "wMin", "wMax", "hMin", "hMax", "tMin", "tMax", "wtMin", "wtMax"].forEach(id => document.getElementById(id).value = "");
             activeCat = "Все"; activeSub = "Все"; activeChip = "Все"; onlyInStock = false;
             document.getElementById("onlyInStock").checked = false;
@@ -1026,6 +1038,9 @@ header{border-bottom:1px solid #e5e9ec;box-shadow:0 3px 14px #0f172a0b}.header-i
         });
 
         renderCatButtons(); renderSubcatButtons(); renderSizeChips(); renderCatalog(); renderCart();
+        el('tab-catalog').addEventListener('change',()=>{if(el('tab-catalog').checked)startCatalog();});
+        function openCatalogueHash(){if(location.hash==='#catalog'){el('tab-catalog').checked=true;startCatalog();}}
+        window.addEventListener('hashchange',openCatalogueHash);openCatalogueHash();
     </script>
 <script>
 (()=>{
@@ -1036,7 +1051,7 @@ header{border-bottom:1px solid #e5e9ec;box-shadow:0 3px 14px #0f172a0b}.header-i
  document.querySelectorAll('label[for="tab-catalog"],label[for="tab-home"]').forEach(x=>{x.tabIndex=0;x.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();x.click();}});x.addEventListener('click',()=>setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),30));});
  function addRequest(txt){let field=by('message');field.value=field.value.trim()?field.value.trim()+'\n'+txt:txt;by('order-form').scrollIntoView({behavior:'smooth'});field.focus({preventScroll:true});}
  document.querySelectorAll('[data-request]').forEach(x=>x.addEventListener('click',()=>addRequest(x.dataset.request)));
- document.querySelectorAll('[data-open-cat]').forEach(x=>x.addEventListener('click',()=>{const cat=x.dataset.openCat;if(!CATALOG.some(item=>item.cat===cat)){addRequest(cat+': ');return;}activeCat=cat;activeSub='Все';activeChip='Все';onlyInStock=false;by('onlyInStock').checked=false;['searchInput','lenMin','lenMax','wMin','wMax','hMin','hMax','tMin','tMax','wtMin','wtMax'].forEach(id=>by(id).value='');by('tab-catalog').checked=true;renderCatButtons();renderSubcatButtons();renderSizeChips();renderCatalog();window.scrollTo({top:0,behavior:'smooth'});}));
+ document.querySelectorAll('[data-open-cat]').forEach(x=>x.addEventListener('click',()=>{const cat=x.dataset.openCat;if(!CATEGORIES.includes(cat)){addRequest(cat+': ');return;}activeCat=cat;activeSub='Все';activeChip='Все';onlyInStock=false;by('onlyInStock').checked=false;by('massUnitFilter').value='';['searchInput','lenMin','lenMax','wMin','wMax','hMin','hMax','tMin','tMax','wtMin','wtMax'].forEach(id=>by(id).value='');by('tab-catalog').checked=true;startCatalog();renderCatButtons();renderSubcatButtons();renderSizeChips();renderCatalog();window.scrollTo({top:0,behavior:'smooth'});}));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();if(by('cartDrawer').classList.contains('open'))by('closeCartBtn').click();}});
  // The old lead handler and endpoint remain exactly as provided. Locally opened files are test-only; hosted delivery is unchanged.
  if(location.protocol==='file:'){
