@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-labelledby="title description">
+  <title id="title">ТМК Урал</title>
+  <desc id="description">Фирменный знак ТМК Урал. Металлопрокат, металлоконструкции, трубопроводная арматура, металлообработка и комплексное промышленное снабжение.</desc>
+  <rect x="0" y="0" width="96" height="96" rx="18" fill="#112a43"/>
+  <path d="M28 22H77Q79 22 78 24L70 41Q69 43 67 43H18Q16 43 17 41L25 24Q26 22 28 22Z" fill="#ffffff"/>
+  <path d="M28 52H77Q79 52 78 54L70 71Q69 73 67 73H18Q16 73 17 71L25 54Q26 52 28 52Z" fill="#e47e37"/>
+</svg>
